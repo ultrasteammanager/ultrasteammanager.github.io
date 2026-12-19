@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>Ultra Steam Manager — Open Beta Version | Steam SAM, Idler, Card Farmer &amp; Discord RPC</title>
-  <meta name="description" content="Ultra Steam Manager (Open Beta Version) by @uziii2208 — 100% freeware all-in-one Windows desktop suite for Steam Achievement Manager (SAM), unlimited 24/7 game idling, trading card farming, -100% Steam giveaway hunter, per-game Discord RPC, and 10 live WebGL1 shaders." />
+  <title>Ultra Steam Manager - Open Beta Version | Steam SAM, Idler, Card Farmer &amp; Discord RPC</title>
+  <meta name="description" content="Ultra Steam Manager (Open Beta Version) by @uziii2208 - 100% freeware all-in-one Windows desktop suite for Steam Achievement Manager (SAM), unlimited 24/7 game idling, trading card farming, -100% Steam giveaway hunter, per-game Discord RPC, and 10 live WebGL1 shaders." />
   <meta name="keywords" content="Ultra Steam Manager, Steam Achievement Manager, SAM Steam, Steam game idler, Steam card farmer, free Steam games -100%, Steam Discord Rich Presence, SteamKit2, Windows Steam utility, uziii2208, quản lý thành tựu Steam, treo game Steam, cày thẻ bài Steam, săn game free Steam" />
   <meta name="author" content="@uziii2208 (https://github.com/uziii2208)" />
   <meta name="robots" content="index, follow" />
@@ -16,7 +16,7 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ultra Steam Manager" />
-  <meta property="og:title" content="Ultra Steam Manager — Open Beta Version | 100% Freeware Steam Suite" />
+  <meta property="og:title" content="Ultra Steam Manager - Open Beta Version | 100% Freeware Steam Suite" />
   <meta property="og:description" content="Next-gen Steam Achievement Manager (SAM), 1-Click Unlimited Game Idler, -100% Giveaway Radar, Per-Game Discord RPC &amp; 10 Procedural WebGL1 Shaders for Windows." />
   <meta property="og:image" content="photos/showcase-dashboard.png" />
   <meta property="og:locale" content="vi_VN" />
@@ -24,7 +24,7 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ultra Steam Manager — Open Beta Version" />
+  <meta name="twitter:title" content="Ultra Steam Manager - Open Beta Version" />
   <meta name="twitter:description" content="All-in-one freeware Windows desktop suite for Steam SAM, 24/7 Idling, Card Farming, -100% Giveaways &amp; Discord RPC by @uziii2208." />
   <meta name="twitter:image" content="photos/showcase-dashboard.png" />
 
@@ -83,6 +83,12 @@
       --font-display: 'Unbounded', 'Be Vietnam Pro', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
       color-scheme: dark;
+    }
+
+    html[data-shader='haLong'] {
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+      --accent-fg: #031514;
     }
 
     html[data-shader='synthwave'] {
@@ -248,6 +254,8 @@
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border-strong);
       transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
@@ -297,6 +305,128 @@
     .nav-dl-btn:hover {
       transform: translateY(-1px);
       filter: brightness(1.08);
+    }
+
+    /* Mobile Hamburger Button & Obsidian Glass Drawer */
+    .hamburger-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+
+    .hamburger-btn:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--fg-primary);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+
+    .hamburger-btn.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger-btn.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-btn.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 68px 0 0 0;
+      z-index: 48;
+      background: rgba(4, 6, 12, 0.72);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    .mobile-drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 68px;
+      left: 0;
+      right: 0;
+      z-index: 49;
+      padding: 18px 20px 24px;
+      background: rgba(9, 13, 22, 0.96);
+      border-bottom: 1px solid var(--border-strong);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+      transform: translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+
+    .mobile-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mobile-nav-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--fg-primary);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .mobile-nav-list a:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-subtle);
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer-actions .btn-primary,
+    .mobile-drawer-actions .btn-secondary {
+      width: 100%;
+      justify-content: center;
     }
 
     /* Hero Section */
@@ -583,7 +713,7 @@
       font-weight: 500;
     }
 
-    /* Interactive Feature Gallery */
+    /* Smooth 3D Diagonal Cascading Carousel */
     .feature-tabs {
       display: flex;
       flex-wrap: wrap;
@@ -617,29 +747,167 @@
     }
 
     .feature-stage {
-      padding: 24px;
+      padding: 28px;
       display: grid;
       grid-template-columns: 1.55fr 1fr;
-      gap: 28px;
+      gap: 32px;
       align-items: center;
+      overflow: hidden;
     }
 
-    .feature-media {
+    .diag-carousel {
+      position: relative;
+      width: 100%;
+      padding: 46px 54px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .diag-track {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1600 / 1165;
+      perspective: 1200px;
+    }
+
+    .diag-slide {
+      position: absolute;
+      inset: 0;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid var(--border-strong);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: #05070d;
+      box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.85);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      transition:
+        transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 520ms ease,
+        filter 520ms ease,
+        border-color 420ms ease,
+        box-shadow 520ms ease;
+      cursor: pointer;
+    }
+
+    .diag-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .diag-slide[data-offset='0'] {
+      z-index: 30;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1) rotateZ(0deg);
+      filter: brightness(1) saturate(1.04);
+      border-color: color-mix(in srgb, var(--accent) 62%, rgba(255, 255, 255, 0.25));
+      box-shadow:
+        0 30px 80px -16px rgba(0, 0, 0, 0.9),
+        0 0 42px -12px color-mix(in srgb, var(--accent) 42%, transparent);
       cursor: zoom-in;
     }
 
-    .feature-media img {
-      width: 100%;
-      display: block;
-      transition: transform 280ms ease;
+    .diag-slide[data-offset='1'] {
+      z-index: 22;
+      opacity: 0.66;
+      transform: translate3d(44px, 34px, 0) scale(0.92) rotateZ(-1.6deg);
+      filter: brightness(0.68) saturate(0.85);
     }
 
-    .feature-media:hover img {
-      transform: scale(1.015);
+    .diag-slide[data-offset='2'] {
+      z-index: 12;
+      opacity: 0.30;
+      transform: translate3d(82px, 64px, 0) scale(0.84) rotateZ(-3deg);
+      filter: brightness(0.45) saturate(0.7);
+    }
+
+    .diag-slide[data-offset='-1'] {
+      z-index: 20;
+      opacity: 0.56;
+      transform: translate3d(-44px, -34px, 0) scale(0.92) rotateZ(1.6deg);
+      filter: brightness(0.62) saturate(0.82);
+    }
+
+    .diag-slide[data-offset='-2'] {
+      z-index: 10;
+      opacity: 0.24;
+      transform: translate3d(-82px, -64px, 0) scale(0.84) rotateZ(3deg);
+      filter: brightness(0.42) saturate(0.7);
+    }
+
+    .diag-slide[data-offset='1']:hover,
+    .diag-slide[data-offset='-1']:hover {
+      opacity: 0.86;
+      filter: brightness(0.86) saturate(0.95);
+      border-color: color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.2));
+    }
+
+    .diag-controls {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .diag-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diag-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--fg-primary);
+      background: rgba(15, 21, 34, 0.82);
+      border: 1px solid var(--border-strong);
+      transition: all 180ms ease;
+    }
+
+    .diag-icon-btn:hover {
+      border-color: color-mix(in srgb, var(--accent) 62%, transparent);
+      color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .diag-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg-muted);
+      padding: 0 6px;
+    }
+
+    .diag-counter strong {
+      color: var(--accent);
+    }
+
+    .diag-progress {
+      flex: 1;
+      min-width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .diag-progress-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left center;
+      transform: scaleX(0);
     }
 
     .feature-copy h3 {
@@ -1012,18 +1280,53 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 1024px) {
-      .feature-stage { grid-template-columns: 1fr; }
+      .feature-stage { grid-template-columns: 1fr; padding: 22px; gap: 22px; }
       .bento-4 { grid-template-columns: repeat(2, 1fr); }
       .shader-grid { grid-template-columns: repeat(2, 1fr); }
       .thumb-grid { grid-template-columns: repeat(3, 1fr); }
       .split-2 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .hamburger-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 768px) {
+      .container { width: min(1220px, calc(100% - 28px)); }
+      .section { padding: 52px 0; }
+      .hero { padding: 40px 0 32px; }
+      .brand { gap: 8px; min-width: 0; }
+      .brand img { width: 28px; height: 28px; }
+      .brand-title { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .badge-sam { display: none; }
+      .lang-btn { padding: 0 10px; font-size: 11.5px; height: 34px; }
+      .nav-dl-btn, .github-btn { display: none; }
+      .shader-bar { border-radius: 18px; padding: 10px 12px; }
+      .shader-bar-label { width: 100%; text-align: center; padding: 0 0 4px; }
+      .feature-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .feature-tabs::-webkit-scrollbar { display: none; }
+      .feature-tab { white-space: nowrap; flex-shrink: 0; padding: 9px 14px; font-size: 12.5px; }
+      .diag-carousel { padding: 24px 26px; }
+      .diag-slide[data-offset='1'] { transform: translate3d(20px, 16px, 0) scale(0.93) rotateZ(-1.4deg); }
+      .diag-slide[data-offset='2'] { transform: translate3d(36px, 28px, 0) scale(0.86) rotateZ(-2.5deg); }
+      .diag-slide[data-offset='-1'] { transform: translate3d(-20px, -16px, 0) scale(0.93) rotateZ(1.4deg); }
+      .diag-slide[data-offset='-2'] { transform: translate3d(-36px, -28px, 0) scale(0.86) rotateZ(2.5deg); }
+      .feature-stage { padding: 16px; }
+      .feature-copy h3 { font-size: 18.5px; }
+      .download-banner { padding: 18px; }
+      .download-banner .btn-primary { width: 100%; justify-content: center; }
     }
 
     @media (max-width: 600px) {
-      .bento-4, .shader-grid, .thumb-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 44px; }
-      .github-btn span { display: none; }
+      .bento-4, .shader-grid { grid-template-columns: 1fr; }
+      .thumb-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .hero-cta-row { flex-direction: column; align-items: stretch; }
+      .hero-cta-row .btn-primary,
+      .hero-cta-row .btn-secondary { width: 100%; justify-content: center; }
+      .hero-pills { gap: 7px; }
+      .pill { font-size: 10.5px; padding: 5px 10px; }
+      .info-box { padding: 20px; }
+      .footer-inner { justify-content: center; text-align: center; }
+      .lightbox { padding: 14px; }
+      .lightbox-close { top: 8px; right: 8px; }
     }
   </style>
 </head>
@@ -1064,9 +1367,33 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
             <span>@uziii2208</span>
           </a>
+          <button id="hamburger-btn" class="hamburger-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+      <nav class="mobile-nav-list">
+        <a href="#compare" data-mobile-link><span data-i18n="navCompare">So sánh</span><span>→</span></a>
+        <a href="#modules" data-mobile-link><span data-i18n="navModules">Tính năng</span><span>→</span></a>
+        <a href="#shaders" data-mobile-link><span data-i18n="navShaders">10 WebGL Shaders</span><span>→</span></a>
+        <a href="#performance" data-mobile-link><span data-i18n="navPerf">Hiệu năng</span><span>→</span></a>
+        <a href="#launch" data-mobile-link><span data-i18n="navLaunch">Tải về</span><span>→</span></a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <a class="btn-primary" href="app/UltraSteamManager.exe" download="UltraSteamManager.exe" data-mobile-link>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="ctaPrimary">Tải ngay cho Windows (.exe)</span>
+        </a>
+        <a class="btn-secondary" href="https://github.com/uziii2208" target="_blank" rel="noopener noreferrer" data-mobile-link>
+          <span>@uziii2208 · github.com/uziii2208 ↗</span>
+        </a>
+      </div>
+    </aside>
 
     <main id="top">
       <!-- Hero Section -->
@@ -1081,7 +1408,7 @@
           <h1 data-i18n="heroTitle">Một ứng dụng duy nhất cho toàn bộ hệ sinh thái Steam của bạn.</h1>
 
           <p class="hero-sub" data-i18n="heroSub">
-            Quản lý thành tựu SAM trực tiếp máy chủ Valve, treo toàn bộ thư viện 24/7 xoay tua 32 game/lô, cày thẻ bài tự động, săn game -100% nhận vĩnh viễn và Discord Rich Presence đích danh từng tựa game — hoàn toàn miễn phí, không quảng cáo, tối ưu sâu RAM &amp; CPU.
+            Quản lý thành tựu SAM trực tiếp máy chủ Valve, treo toàn bộ thư viện 24/7 xoay tua 32 game/lô, cày thẻ bài tự động, săn game -100% nhận vĩnh viễn và Discord Rich Presence đích danh từng tựa game - hoàn toàn miễn phí, không quảng cáo, tối ưu sâu RAM &amp; CPU.
           </p>
 
           <div class="hero-cta-row">
@@ -1099,6 +1426,7 @@
           <div class="shader-bar" role="group" aria-label="Live WebGL Background Switcher">
             <span class="shader-bar-label" data-i18n="shaderLiveLabel">Thử nền WebGL1 trực tiếp:</span>
             <button class="shader-chip active" data-set-shader="aurora" type="button" data-i18n="shAurora">Cực Quang</button>
+            <button class="shader-chip" data-set-shader="haLong" type="button" data-i18n="shHaLong">Vịnh Hạ Long</button>
             <button class="shader-chip" data-set-shader="synthwave" type="button">Synthwave</button>
             <button class="shader-chip" data-set-shader="sonMai" type="button" data-i18n="shSonMai">Sơn Mài Hoàng Kim</button>
           </div>
@@ -1106,7 +1434,7 @@
           <div class="hero-frame">
             <img
               src="photos/showcase-dashboard.png"
-              alt="Ultra Steam Manager — Main Library Dashboard with Live Idler, Discord RPC &amp; Polar Aurora WebGL1"
+              alt="Ultra Steam Manager - Main Library Dashboard with Live Idler, Discord RPC &amp; Polar Aurora WebGL1"
               data-lightbox="photos/showcase-dashboard.png"
             />
           </div>
@@ -1153,9 +1481,20 @@
           <div class="feature-tabs" id="feature-tabs" role="tablist"></div>
 
           <article class="glass-card feature-stage" id="feature-stage">
-            <figure class="feature-media" id="stage-media-wrap">
-              <img id="stage-img" src="photos/showcase-dashboard.png" alt="Ultra Steam Manager Preview" />
-            </figure>
+            <div class="diag-carousel" id="diag-carousel">
+              <div class="diag-track" id="diag-track"></div>
+              <div class="diag-controls">
+                <div class="diag-nav-group">
+                  <button class="diag-icon-btn" id="diag-prev" type="button" aria-label="Previous slide">↖</button>
+                  <span class="diag-counter"><strong id="diag-idx">01</strong> / 05</span>
+                  <button class="diag-icon-btn" id="diag-next" type="button" aria-label="Next slide">↘</button>
+                  <button class="diag-icon-btn" id="diag-play-toggle" type="button" aria-label="Pause or resume carousel">⏸</button>
+                </div>
+                <div class="diag-progress" aria-hidden="true">
+                  <div class="diag-progress-fill" id="diag-progress-fill"></div>
+                </div>
+              </div>
+            </div>
             <div class="feature-copy">
               <span class="section-eyebrow" id="stage-eyebrow">01 · Command Center</span>
               <h3 id="stage-title"></h3>
@@ -1174,9 +1513,9 @@
         <div class="container">
           <div class="section-head">
             <span class="section-eyebrow" data-i18n="shEyebrow">Đồ họa GLSL ES 1.00</span>
-            <h2 class="section-title" data-i18n="shTitle">10 hiệu ứng WebGL độc bản — mở khóa sẵn 100%</h2>
+            <h2 class="section-title" data-i18n="shTitle">10 hiệu ứng WebGL độc bản - mở khóa sẵn 100%</h2>
             <p class="section-desc" data-i18n="shDesc">
-              Mỗi chủ đề là một shader toán học viết riêng với chiều sâu parallax, phản hồi ánh sáng theo chuột và khử banding ACES — không phải đổi màu nền đơn điệu.
+              Mỗi chủ đề là một shader toán học viết riêng với chiều sâu parallax, phản hồi ánh sáng theo chuột và khử banding ACES - không phải đổi màu nền đơn điệu.
             </p>
           </div>
 
@@ -1189,7 +1528,7 @@
         <div class="container">
           <div class="section-head">
             <span class="section-eyebrow" data-i18n="perfEyebrow">Kỹ thuật tối ưu Task Manager</span>
-            <h2 class="section-title" data-i18n="perfTitle">Chạy nền êm ái — không cướp FPS khi vào game thật</h2>
+            <h2 class="section-title" data-i18n="perfTitle">Chạy nền êm ái - không cướp FPS khi vào game thật</h2>
             <p class="section-desc" data-i18n="perfDesc">
               Mọi chi tiết từ Garbage Collector .NET 10, tiến trình WebView2 cho tới bộ vẽ WebGL đều được tối ưu để ăn ít RAM &amp; CPU nhất có thể.
             </p>
@@ -1266,8 +1605,8 @@
     // ─── Bilingual Content Dictionary (VI & EN) ───────────────────────────────
     const I18N = {
       vi: {
-        metaTitle: 'Ultra Steam Manager — Open Beta Version | SAM, Treo Game, Cày Thẻ & Discord RPC',
-        metaDesc: 'Ultra Steam Manager (Open Beta Version) bởi @uziii2208 — Phần mềm miễn phí 100% cho Windows: Quản lý thành tựu SAM, treo toàn bộ game 24/7, cày thẻ bài Steam, săn game free -100% và Discord Rich Presence.',
+        metaTitle: 'Ultra Steam Manager - Open Beta Version | SAM, Treo Game, Cày Thẻ & Discord RPC',
+        metaDesc: 'Ultra Steam Manager (Open Beta Version) bởi @uziii2208 - Phần mềm miễn phí 100% cho Windows: Quản lý thành tựu SAM, treo toàn bộ game 24/7, cày thẻ bài Steam, săn game free -100% và Discord Rich Presence.',
         flag: '🇻🇳',
         langLabel: 'Tiếng Việt',
         navCompare: 'So sánh',
@@ -1278,7 +1617,7 @@
         navDownloadBtn: 'Tải về',
         pillFreeware: '100% Freeware · Miễn phí trọn đời',
         heroTitle: 'Một ứng dụng duy nhất cho toàn bộ hệ sinh thái Steam của bạn.',
-        heroSub: 'Quản lý thành tựu SAM trực tiếp máy chủ Valve, treo toàn bộ thư viện 24/7 xoay tua 32 game/lô, cày thẻ bài tự động, săn game -100% nhận vĩnh viễn và Discord Rich Presence đích danh từng tựa game — miễn phí trọn đời, không quảng cáo, tối ưu sâu RAM & CPU.',
+        heroSub: 'Quản lý thành tựu SAM trực tiếp máy chủ Valve, treo toàn bộ thư viện 24/7 xoay tua 32 game/lô, cày thẻ bài tự động, săn game -100% nhận vĩnh viễn và Discord Rich Presence đích danh từng tựa game - miễn phí trọn đời, không quảng cáo, tối ưu sâu RAM & CPU.',
         ctaPrimary: 'Tải ngay cho Windows (.exe)',
         ctaSecondary: 'Xem 5 phân hệ thực tế',
         ctaAuthor: 'Tác giả @uziii2208',
@@ -1286,6 +1625,7 @@
         dlCardBtn: 'Tải xuống UltraSteamManager.exe',
         shaderLiveLabel: 'Thử nền WebGL1 trực tiếp:',
         shAurora: 'Cực Quang',
+        shHaLong: 'Vịnh Hạ Long',
         shSonMai: 'Sơn Mài Hoàng Kim',
         cmpEyebrow: 'Thay thế 4 công cụ rời rạc',
         cmpTitle: 'Gọn gàng hơn. Nhẹ hơn. Không khóa tính năng.',
@@ -1366,14 +1706,14 @@
             img: 'photos/showcase-signin.png',
             points: [
               'Refresh token mã hóa cục bộ bằng Windows DPAPI gắn riêng với user Windows của bạn.',
-              'Kết nối thẳng tới máy chủ Valve CM — không qua máy chủ trung gian, không telemetry.',
+              'Kết nối thẳng tới máy chủ Valve CM - không qua máy chủ trung gian, không telemetry.',
               'Lưu và chuyển đổi qua lại nhiều tài khoản Steam chỉ bằng 1 cú nhấp chuột.',
             ],
           },
         ],
         shEyebrow: 'Đồ họa GLSL ES 1.00',
-        shTitle: '10 hiệu ứng WebGL độc bản — mở khóa sẵn 100%',
-        shDesc: 'Mỗi chủ đề là một shader toán học viết riêng với chiều sâu parallax, phản hồi ánh sáng theo chuột và khử banding ACES — không phải đổi màu nền đơn điệu.',
+        shTitle: '10 hiệu ứng WebGL độc bản - mở khóa sẵn 100%',
+        shDesc: 'Mỗi chủ đề là một shader toán học viết riêng với chiều sâu parallax, phản hồi ánh sáng theo chuột và khử banding ACES - không phải đổi màu nền đơn điệu.',
         shaders: [
           ['Sơn Mài Hoàng Kim', 'Vân sơn son Urushi bóng gương + 3 tầng vảy vàng 24K & xà cừ.', 'linear-gradient(135deg,#120606,#5a100e,#eab308)'],
           ['Vịnh Hạ Long', '3 tầng núi đá vôi parallax, sương ngọc & sóng lân tinh theo chuột.', 'linear-gradient(135deg,#050e10,#0f3538,#2dd4bf)'],
@@ -1387,7 +1727,7 @@
           ['Hoàng Kim Đen', 'Lụa đá obsidian chải xước & dải vàng 24K phản xạ kim loại GGX.', 'linear-gradient(135deg,#090806,#292112,#eab308)'],
         ],
         perfEyebrow: 'Kỹ thuật tối ưu Task Manager',
-        perfTitle: 'Chạy nền êm ái — không cướp FPS khi vào game thật',
+        perfTitle: 'Chạy nền êm ái - không cướp FPS khi vào game thật',
         perfDesc: 'Mọi chi tiết từ Garbage Collector .NET 10, tiến trình WebView2 cho tới bộ vẽ WebGL đều được tối ưu để ăn ít RAM & CPU nhất có thể.',
         perfCards: [
           ['.NET 10 Workstation GC', '-80 đến 250 MB', 'Tắt Server GC mặc định để tránh cấp phát hàng chục heap theo số luồng CPU, giữ tiến trình backend gọn nhẹ.'],
@@ -1403,7 +1743,7 @@
           '<strong>Hệ điều hành:</strong> Windows 10 (1903+) hoặc Windows 11 (x64)',
           '<strong>Môi trường chạy:</strong> .NET 10 Desktop Runtime &amp; Microsoft Edge WebView2 Runtime (có sẵn trên Windows 11)',
           '<strong>Tùy chọn:</strong> Steam Desktop Client (nếu gắn tài khoản cục bộ) &amp; Discord Desktop (nếu dùng Discord RPC)',
-          '<strong>Phiên bản hiện tại:</strong> <code>Open Beta Version</code> — Miễn phí trọn đời (Freeware)',
+          '<strong>Phiên bản hiện tại:</strong> <code>Open Beta Version</code> - Miễn phí trọn đời (Freeware)',
         ],
         stepsHeading: '3 bước bắt đầu ngay',
         steps: [
@@ -1414,8 +1754,8 @@
         footerCopy: 'Ultra Steam Manager · Open Beta Version · 100% Freeware (Bảo lưu mọi quyền)',
       },
       en: {
-        metaTitle: 'Ultra Steam Manager — Open Beta Version | Steam SAM, Idler, Card Farmer & Discord RPC',
-        metaDesc: 'Ultra Steam Manager (Open Beta Version) by @uziii2208 — 100% freeware Windows desktop suite for Steam Achievement Manager (SAM), 24/7 unlimited game idling, trading card farming, -100% giveaway radar, and per-game Discord RPC.',
+        metaTitle: 'Ultra Steam Manager - Open Beta Version | Steam SAM, Idler, Card Farmer & Discord RPC',
+        metaDesc: 'Ultra Steam Manager (Open Beta Version) by @uziii2208 - 100% freeware Windows desktop suite for Steam Achievement Manager (SAM), 24/7 unlimited game idling, trading card farming, -100% giveaway radar, and per-game Discord RPC.',
         flag: '🇺🇸',
         langLabel: 'English',
         navCompare: 'Compare',
@@ -1426,7 +1766,7 @@
         navDownloadBtn: 'Download',
         pillFreeware: '100% Freeware · Free Forever',
         heroTitle: 'One obsidian desktop client for your entire Steam library.',
-        heroSub: 'Direct Valve UGS Achievement & Stat Manager (SAM), 1-click unlimited 24/7 game idling with 32-slot batch rotation, automated trading card farming, live -100% free-to-keep giveaway radar, and per-game Discord Rich Presence — 100% freeware, zero ads, engineered for low RAM & CPU.',
+        heroSub: 'Direct Valve UGS Achievement & Stat Manager (SAM), 1-click unlimited 24/7 game idling with 32-slot batch rotation, automated trading card farming, live -100% free-to-keep giveaway radar, and per-game Discord Rich Presence - 100% freeware, zero ads, engineered for low RAM & CPU.',
         ctaPrimary: 'Download for Windows (.exe)',
         ctaSecondary: 'Explore 5 Core Modules',
         ctaAuthor: 'By @uziii2208',
@@ -1434,6 +1774,7 @@
         dlCardBtn: 'Download UltraSteamManager.exe',
         shaderLiveLabel: 'Try live WebGL1 backdrop:',
         shAurora: 'Polar Aurora',
+        shHaLong: 'Ha Long Bay',
         shSonMai: 'Imperial Lacquer',
         cmpEyebrow: 'Replaces 4 Legacy Tools',
         cmpTitle: 'Cleaner. Lighter. Zero locked features.',
@@ -1471,7 +1812,7 @@
             tab: '02 · Next-Gen SAM',
             eyebrow: '02 · Next-Gen SAM · EMsg.ClientStoreUserStats2',
             title: 'Edit Achievements & Stats Without Installing the Game',
-            desc: 'Communicates directly with Valve User Game Stats with automatic crc_stats handling — inspect, unlock, or lock achievements without downloading a 120 GB game.',
+            desc: 'Communicates directly with Valve User Game Stats with automatic crc_stats handling - inspect, unlock, or lock achievements without downloading a 120 GB game.',
             img: 'photos/showcase-sam.png',
             points: [
               '5-tier global rarity glow (Legendary <1%, Epic, Rare, Uncommon, Common).',
@@ -1501,7 +1842,7 @@
             img: 'photos/showcase-free-games.png',
             points: [
               'Displays original price, live event countdown, and a 1-Click Claim button.',
-              'Grants licenses straight into your Steam account via SteamKit2 — zero browser tabs.',
+              'Grants licenses straight into your Steam account via SteamKit2 - zero browser tabs.',
               'Instant live switching between Vietnamese and English with zero restart.',
             ],
           },
@@ -1514,13 +1855,13 @@
             img: 'photos/showcase-signin.png',
             points: [
               'Refresh tokens encrypted strictly on-device with Windows DPAPI tied to your Windows user.',
-              'Zero proxy servers, zero analytics, zero remote telemetry — direct Valve encrypted channels.',
+              'Zero proxy servers, zero analytics, zero remote telemetry - direct Valve encrypted channels.',
               'Save multiple Steam accounts and switch between them in one click.',
             ],
           },
         ],
         shEyebrow: 'Procedural GLSL ES 1.00',
-        shTitle: '10 signature WebGL1 shaders — 100% unlocked',
+        shTitle: '10 signature WebGL1 shaders - 100% unlocked',
         shDesc: 'Each animated theme runs its own hand-crafted single-pass fragment shader with parallax depth, pointer-driven lighting, and ACES filmic tonemapping.',
         shaders: [
           ['Imperial Lacquer', 'Glossy Urushi crimson folds + 3 layers of 24K gold leaf & mother-of-pearl.', 'linear-gradient(135deg,#120606,#5a100e,#eab308)'],
@@ -1535,7 +1876,7 @@
           ['Obsidian Bullion', 'Brushed dark obsidian silk & molten 24K champagne gold GGX reflections.', 'linear-gradient(135deg,#090806,#292112,#eab308)'],
         ],
         perfEyebrow: 'Engineered for Task Manager',
-        perfTitle: 'Featherweight in the background — zero FPS tax in game',
+        perfTitle: 'Featherweight in the background - zero FPS tax in game',
         perfDesc: 'From .NET 10 Workstation GC to WebView2 tray suspension and gaming-aware WebGL throttling, every layer minimizes RAM and CPU overhead.',
         perfCards: [
           ['.NET 10 Workstation GC', '-80 to 250 MB', 'Disables multi-core Server GC heap hoarding so the local SteamKit2 engine stays compact on high-core gaming PCs.'],
@@ -1551,7 +1892,7 @@
           '<strong>OS:</strong> Windows 10 (1903+) or Windows 11 (x64)',
           '<strong>Runtime:</strong> .NET 10 Desktop Runtime &amp; Microsoft Edge WebView2 Runtime (pre-installed on Windows 11)',
           '<strong>Optional:</strong> Steam Desktop Client (for Local Attach) &amp; Discord Desktop (for Discord Rich Presence)',
-          '<strong>Current Release:</strong> <code>Open Beta Version</code> — 100% Freeware Forever',
+          '<strong>Current Release:</strong> <code>Open Beta Version</code> - 100% Freeware Forever',
         ],
         stepsHeading: '3 Steps to Launch',
         steps: [
@@ -1602,6 +1943,19 @@
         .map((m, i) => `<button type="button" class="thumb-card ${i === activeModuleIdx ? 'active' : ''}" data-mod-idx="${i}"><img src="${m.img}" alt="${m.title}" loading="lazy" /><span>${m.tab}</span></button>`)
         .join('')
 
+      // Build diagonal 3D carousel slides once (or refresh alt/title on language change without breaking transitions)
+      const trackEl = document.getElementById('diag-track')
+      if (trackEl.children.length !== t.modules.length) {
+        trackEl.innerHTML = t.modules
+          .map((m, i) => `<figure class="diag-slide" data-slide-idx="${i}" data-offset="0"><img src="${m.img}" alt="${m.title}" /></figure>`)
+          .join('')
+      } else {
+        Array.from(trackEl.children).forEach((el, i) => {
+          const img = el.querySelector('img')
+          if (img) img.alt = t.modules[i].title
+        })
+      }
+
       renderActiveModule()
 
       // 10 Shaders Grid
@@ -1619,16 +1973,38 @@
       document.getElementById('steps-list').innerHTML = t.steps.map((s) => `<li><span>${s}</span></li>`).join('')
     }
 
+    let carouselAutoplay = true
+    let carouselPausedByHover = false
+    let carouselElapsed = 0
+    const CAROUSEL_DURATION_MS = 4800
+
+    function wrapOffset(i, active, len) {
+      let diff = i - active
+      if (diff > len / 2) diff -= len
+      if (diff < -len / 2) diff += len
+      return diff
+    }
+
+    function goToModule(idx) {
+      const len = I18N[currentLang].modules.length
+      activeModuleIdx = ((idx % len) + len) % len
+      carouselElapsed = 0
+      renderActiveModule()
+    }
+
     function renderActiveModule() {
-      const m = I18N[currentLang].modules[activeModuleIdx]
-      const img = document.getElementById('stage-img')
-      img.src = m.img
-      img.alt = m.title
-      img.setAttribute('data-lightbox', m.img)
+      const mods = I18N[currentLang].modules
+      const m = mods[activeModuleIdx]
       document.getElementById('stage-eyebrow').textContent = m.eyebrow
       document.getElementById('stage-title').textContent = m.title
       document.getElementById('stage-desc').textContent = m.desc
       document.getElementById('stage-points').innerHTML = m.points.map((p) => `<li>${p}</li>`).join('')
+      document.getElementById('diag-idx').textContent = String(activeModuleIdx + 1).padStart(2, '0')
+
+      document.querySelectorAll('#diag-track .diag-slide').forEach((slide, i) => {
+        const off = wrapOffset(i, activeModuleIdx, mods.length)
+        slide.setAttribute('data-offset', String(off))
+      })
 
       document.querySelectorAll('[data-mod-idx]').forEach((btn) => {
         const idx = Number(btn.getAttribute('data-mod-idx'))
@@ -1639,11 +2015,88 @@
       })
     }
 
+    // Smooth diagonal carousel autoplay + hover pause + touch swipe
+    const diagStageEl = document.getElementById('feature-stage')
+    const diagProgressFill = document.getElementById('diag-progress-fill')
+    const diagPlayToggle = document.getElementById('diag-play-toggle')
+
+    document.getElementById('diag-prev').addEventListener('click', () => goToModule(activeModuleIdx - 1))
+    document.getElementById('diag-next').addEventListener('click', () => goToModule(activeModuleIdx + 1))
+    diagPlayToggle.addEventListener('click', () => {
+      carouselAutoplay = !carouselAutoplay
+      diagPlayToggle.textContent = carouselAutoplay ? '⏸' : '▶'
+      if (!carouselAutoplay) diagProgressFill.style.transform = 'scaleX(0)'
+    })
+    diagStageEl.addEventListener('mouseenter', () => { carouselPausedByHover = true })
+    diagStageEl.addEventListener('mouseleave', () => { carouselPausedByHover = false })
+
+    // Touch swipe (supports both horizontal and diagonal swipes on mobile!)
+    let touchStartX = 0, touchStartY = 0
+    const diagCarouselEl = document.getElementById('diag-carousel')
+    diagCarouselEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return
+      touchStartX = e.touches[0].clientX
+      touchStartY = e.touches[0].clientY
+    }, { passive: true })
+    diagCarouselEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return
+      const dx = e.changedTouches[0].clientX - touchStartX
+      const dy = e.changedTouches[0].clientY - touchStartY
+      if (Math.abs(dx) > 36 && Math.abs(dx) >= Math.abs(dy) * 0.6) {
+        goToModule(dx < 0 ? activeModuleIdx + 1 : activeModuleIdx - 1)
+      }
+    }, { passive: true })
+
+    let prevTickMs = performance.now()
+    function tickCarousel(now) {
+      const dt = Math.min(100, now - prevTickMs)
+      prevTickMs = now
+      if (carouselAutoplay && !carouselPausedByHover && !document.hidden && !lightbox.classList.contains('open')) {
+        carouselElapsed += dt
+        if (carouselElapsed >= CAROUSEL_DURATION_MS) {
+          goToModule(activeModuleIdx + 1)
+        }
+        diagProgressFill.style.transform = `scaleX(${Math.min(1, carouselElapsed / CAROUSEL_DURATION_MS)})`
+      }
+      requestAnimationFrame(tickCarousel)
+    }
+
+    // Mobile Hamburger Menu Drawer
+    const hamburgerBtn = document.getElementById('hamburger-btn')
+    const mobileDrawer = document.getElementById('mobile-drawer')
+    const mobileBackdrop = document.getElementById('mobile-drawer-backdrop')
+    function setMobileMenuOpen(open) {
+      hamburgerBtn.classList.toggle('open', open)
+      hamburgerBtn.setAttribute('aria-expanded', String(open))
+      mobileDrawer.classList.toggle('open', open)
+      mobileDrawer.setAttribute('aria-hidden', String(!open))
+      mobileBackdrop.classList.toggle('open', open)
+      mobileBackdrop.setAttribute('aria-hidden', String(!open))
+      document.body.style.overflow = open ? 'hidden' : ''
+    }
+    hamburgerBtn.addEventListener('click', () => setMobileMenuOpen(!mobileDrawer.classList.contains('open')))
+    mobileBackdrop.addEventListener('click', () => setMobileMenuOpen(false))
+    document.querySelectorAll('[data-mobile-link]').forEach((el) => {
+      el.addEventListener('click', () => setMobileMenuOpen(false))
+    })
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1024 && mobileDrawer.classList.contains('open')) setMobileMenuOpen(false)
+    }, { passive: true })
+
     document.addEventListener('click', (e) => {
+      const slideEl = e.target.closest('.diag-slide')
+      if (slideEl) {
+        const idx = Number(slideEl.getAttribute('data-slide-idx'))
+        if (idx === activeModuleIdx) {
+          openLightbox(I18N[currentLang].modules[activeModuleIdx].img)
+        } else {
+          goToModule(idx)
+        }
+        return
+      }
       const modBtn = e.target.closest('[data-mod-idx]')
       if (modBtn) {
-        activeModuleIdx = Number(modBtn.getAttribute('data-mod-idx'))
-        renderActiveModule()
+        goToModule(Number(modBtn.getAttribute('data-mod-idx')))
         return
       }
       const zoomEl = e.target.closest('[data-lightbox]')
@@ -1674,9 +2127,15 @@
     }
     document.getElementById('lightbox-close').addEventListener('click', closeLightbox)
     lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox() })
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox() })
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox()
+        setMobileMenuOpen(false)
+      }
+    })
 
     renderAll()
+    requestAnimationFrame(tickCarousel)
 
     // ─── Lightweight Inline WebGL1 Engine (3 Real App Shaders) ────────────────
     ;(function initWebGL() {
@@ -1713,6 +2172,45 @@
               c = mix(c, vec3(0.56,0.18,0.82), ss(0.32, 0.9, h));
               col += c * curtain * rays * (0.46 - fk * 0.09);
             }
+            gl_FragColor = vec4(tonemap(col), 1.0);
+          }`,
+        haLong: COMMON + `
+          void main(){
+            vec2 uv = v_uv; float asp = u_res.x / u_res.y; vec2 m = u_mouse - 0.5; float t = u_time;
+            float hz = 0.34;
+            vec3 col = mix(vec3(0.028,0.088,0.105), vec3(0.006,0.018,0.042), ss(hz, 1.0, uv.y));
+            vec2 mp = vec2((uv.x - 0.74 - m.x * 0.015) * asp, uv.y - 0.78);
+            float md = length(mp);
+            col += vec3(0.78,0.96,0.92) * ss(0.052, 0.046, md) * 0.85;
+            col += vec3(0.16,0.44,0.44) * exp(-md * 5.2) * 0.45;
+            for(int k=0;k<3;k++){
+              float fk = float(k), par = 0.25 + fk * 0.45;
+              float x = uv.x * asp * (1.7 + fk * 1.1) + fk * 7.3 + m.x * par;
+              float h = pow(noise2d(vec2(x, fk * 11.0)), 2.5) * 1.3 + noise2d(vec2(x * 6.0, fk * 5.0)) * 0.035;
+              float top = hz + 0.035 + h * (0.38 - fk * 0.085);
+              float mask = ss(top + 0.002, top - 0.002, uv.y) * step(hz, uv.y);
+              vec3 rc = mix(vec3(0.045,0.125,0.14), vec3(0.006,0.022,0.028), fk * 0.5);
+              col = mix(col, rc, mask);
+              col += vec3(0.22,0.56,0.52) * ss(top - 0.014, top, uv.y) * mask * 0.24 * (1.0 - fk * 0.3);
+              float mist = fbm(vec2(uv.x * asp * 2.4 - t * 0.025 * (fk + 1.0) + m.x * par * 0.6, uv.y * 7.0 + fk * 4.0));
+              float yb = (uv.y - (hz + 0.03 + 0.045 * (2.0 - fk))) * 10.0;
+              col += vec3(0.09,0.30,0.28) * mist * exp(-yb * yb) * 0.52;
+            }
+            if(uv.y < hz){
+              float d = hz - uv.y; float persp = 1.0 / (d + 0.03);
+              float wave = noise2d(vec2(uv.x * asp * persp * 0.64, persp * 0.6 - t * 0.35));
+              vec3 water = vec3(0.008,0.034,0.046) + vec3(0.02,0.065,0.068) * (1.0 - d / hz);
+              float glit = exp(-abs((uv.x - 0.74 - m.x * 0.015) * asp) * (7.0 + d * 28.0)) * pow(wave, 5.5) * 3.0;
+              water += vec3(0.62,0.94,0.88) * glit * 0.52;
+              float bio = pow(noise2d(vec2(uv.x * asp * persp * 0.9 + t * 0.05, persp * 1.6 - t * 0.22)), 7.5) * 6.5;
+              float pulse = 0.55 + 0.45 * sin(t * 1.3 + uv.x * 12.0);
+              vec2 mr = vec2((uv.x - u_mouse.x) * asp, (uv.y - u_mouse.y) * 3.0);
+              float rd = length(mr);
+              float ripple = max(sin(rd * 58.0 - t * 3.8), 0.0) * exp(-rd * 5.8);
+              water += vec3(0.06,0.88,0.78) * (bio * pulse * (0.35 + 0.65 * ss(0.0, hz, d)) + ripple * 0.45) * 0.52;
+              col = water;
+            }
+            col += vec3(0.10,0.38,0.34) * exp(-abs(uv.y - hz) * 68.0) * 0.32;
             gl_FragColor = vec4(tonemap(col), 1.0);
           }`,
         synthwave: COMMON + `
