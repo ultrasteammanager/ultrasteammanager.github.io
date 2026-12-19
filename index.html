@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="vi" data-shader="aurora">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Ultra Steam Manager — Open Beta Version | Steam SAM, Idler, Card Farmer &amp; Discord RPC</title>
+  <meta name="description" content="Ultra Steam Manager (Open Beta Version) by @uziii2208 — 100% freeware all-in-one Windows desktop suite for Steam Achievement Manager (SAM), unlimited 24/7 game idling, trading card farming, -100% Steam giveaway hunter, per-game Discord RPC, and 10 live WebGL1 shaders." />
+  <meta name="keywords" content="Ultra Steam Manager, Steam Achievement Manager, SAM Steam, Steam game idler, Steam card farmer, free Steam games -100%, Steam Discord Rich Presence, SteamKit2, Windows Steam utility, uziii2208, quản lý thành tựu Steam, treo game Steam, cày thẻ bài Steam, săn game free Steam" />
+  <meta name="author" content="@uziii2208 (https://github.com/uziii2208)" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#070a10" />
+  <link rel="icon" type="image/png" href="photos/UltraSteamManager.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ultra Steam Manager" />
+  <meta property="og:title" content="Ultra Steam Manager — Open Beta Version | 100% Freeware Steam Suite" />
+  <meta property="og:description" content="Next-gen Steam Achievement Manager (SAM), 1-Click Unlimited Game Idler, -100% Giveaway Radar, Per-Game Discord RPC &amp; 10 Procedural WebGL1 Shaders for Windows." />
+  <meta property="og:image" content="photos/showcase-dashboard.png" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:locale:alternate" content="en_US" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ultra Steam Manager — Open Beta Version" />
+  <meta name="twitter:description" content="All-in-one freeware Windows desktop suite for Steam SAM, 24/7 Idling, Card Farming, -100% Giveaways &amp; Discord RPC by @uziii2208." />
+  <meta name="twitter:image" content="photos/showcase-dashboard.png" />
+
+  <!-- Structured Data (JSON-LD SoftwareApplication) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ultra Steam Manager",
+    "alternateName": "Ultra SAM",
+    "softwareVersion": "Open Beta Version",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11 (x64)",
+    "description": "All-in-one 100% freeware Windows desktop utility for Steam Achievement Manager (SAM), unlimited 32-slot batch game idling, trading card farming, -100% Steam giveaway hunting, per-game Discord Rich Presence, and 10 live WebGL1 shaders.",
+    "screenshot": [
+      "photos/showcase-dashboard.png",
+      "photos/showcase-sam.png",
+      "photos/showcase-webgl-studio.png",
+      "photos/showcase-free-games.png",
+      "photos/showcase-signin.png"
+    ],
+    "image": "photos/UltraSteamManager.png",
+    "downloadUrl": "app/UltraSteamManager.exe",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "@uziii2208",
+      "url": "https://github.com/uziii2208"
+    }
+  }
+  </script>
+
+  <!-- Project Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #060910;
+      --bg-chrome: rgba(10, 14, 23, 0.78);
+      --bg-surface: rgba(15, 21, 34, 0.68);
+      --bg-surface-strong: rgba(15, 21, 34, 0.86);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --fg-primary: #f4f7fc;
+      --fg-muted: #98a5be;
+      --accent: #34d399;
+      --accent-2: #818cf8;
+      --accent-fg: #04130f;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Unbounded', 'Be Vietnam Pro', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    html[data-shader='synthwave'] {
+      --accent: #e879f9;
+      --accent-2: #22d3ee;
+      --accent-fg: #18051f;
+    }
+
+    html[data-shader='sonMai'] {
+      --accent: #f59e0b;
+      --accent-2: #ef4444;
+      --accent-fg: #1a0b02;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-canvas);
+      color: var(--fg-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: transparent;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Live Full-Screen WebGL1 Canvas */
+    #ambient-gl {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(60% 40% at 50% 0%, transparent 0%, rgba(6, 9, 16, 0.45) 100%),
+        linear-gradient(180deg, rgba(6, 9, 16, 0.25) 0%, rgba(6, 9, 16, 0.68) 100%);
+    }
+
+    .site-shell {
+      position: relative;
+      z-index: 10;
+    }
+
+    .container {
+      width: min(1220px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Sticky Glass Navbar (Matches App Titlebar Vibe) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-chrome);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+    }
+
+    .navbar-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.35));
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badge-sam {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-primary);
+      background: color-mix(in srgb, var(--accent) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 44%, transparent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--fg-muted);
+    }
+
+    .nav-links a {
+      transition: color 180ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--fg-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-strong);
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .lang-btn:hover {
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg-primary);
+      background: rgba(15, 21, 34, 0.85);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 180ms ease, background 180ms ease;
+    }
+
+    .github-btn:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+      background: rgba(25, 34, 52, 0.9);
+    }
+
+    .nav-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-fg);
+      background: var(--accent);
+      box-shadow: 0 6px 22px -4px color-mix(in srgb, var(--accent) 52%, transparent);
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .nav-dl-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+
+    .hero-pills {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #dbe6f7;
+      background: rgba(15, 21, 34, 0.72);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .pill--accent {
+      color: var(--accent);
+      border-color: color-mix(in srgb, var(--accent) 44%, transparent);
+      background: color-mix(in srgb, var(--accent) 12%, rgba(10, 14, 22, 0.82));
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 960px;
+      margin: 0 auto 18px;
+      background: linear-gradient(180deg, #ffffff 10%, #c8d6ec 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      font-size: clamp(15.5px, 1.8vw, 18px);
+      color: #b5c2d9;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-fg);
+      background: var(--accent);
+      box-shadow: 0 10px 32px -6px color-mix(in srgb, var(--accent) 55%, transparent);
+      transition: transform 180ms ease, filter 180ms ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--fg-primary);
+      background: rgba(15, 21, 34, 0.78);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--accent) 58%, transparent);
+      background: rgba(24, 33, 52, 0.86);
+    }
+
+    /* Live Interactive WebGL Switcher Bar */
+    .shader-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(10, 14, 23, 0.78);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      margin-bottom: 34px;
+    }
+
+    .shader-bar-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--fg-muted);
+      padding: 0 6px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .shader-chip {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      border: 1px solid transparent;
+      transition: all 180ms ease;
+    }
+
+    .shader-chip:hover {
+      color: var(--fg-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .shader-chip.active {
+      color: var(--accent-fg);
+      background: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Hero Framed Showcase Shot */
+    .hero-frame {
+      position: relative;
+      border-radius: 24px;
+      padding: 8px;
+      background: linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--accent) 34%, rgba(255, 255, 255, 0.12)),
+        rgba(255, 255, 255, 0.04) 50%,
+        color-mix(in srgb, var(--accent-2) 28%, rgba(255, 255, 255, 0.08))
+      );
+      box-shadow:
+        0 32px 90px -24px rgba(0, 0, 0, 0.88),
+        0 0 70px -28px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    .hero-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 17px;
+      cursor: zoom-in;
+      transition: transform 280ms ease;
+    }
+
+    .hero-frame:hover img {
+      transform: scale(1.005);
+    }
+
+    /* Sections */
+    .section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .section-desc {
+      color: var(--fg-muted);
+      font-size: 15.5px;
+    }
+
+    /* Glass Card Primitive */
+    .glass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      padding: 8px;
+    }
+
+    table.compare {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 14px;
+    }
+
+    table.compare th,
+    table.compare td {
+      text-align: left;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    table.compare th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+
+    table.compare th.col-us {
+      color: var(--accent);
+    }
+
+    table.compare tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.compare td.cap {
+      font-weight: 700;
+      color: var(--fg-primary);
+      white-space: nowrap;
+    }
+
+    table.compare td.old {
+      color: #8b97ae;
+    }
+
+    table.compare td.us {
+      color: #e6f0ff;
+      font-weight: 500;
+    }
+
+    /* Interactive Feature Gallery */
+    .feature-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .feature-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--fg-muted);
+      background: rgba(15, 21, 34, 0.65);
+      border: 1px solid var(--border-subtle);
+      transition: all 180ms ease;
+    }
+
+    .feature-tab:hover {
+      color: var(--fg-primary);
+      border-color: var(--border-strong);
+    }
+
+    .feature-tab.active {
+      color: var(--fg-primary);
+      background: color-mix(in srgb, var(--accent) 16%, rgba(15, 21, 34, 0.88));
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    .feature-stage {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .feature-media {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #05070d;
+      cursor: zoom-in;
+    }
+
+    .feature-media img {
+      width: 100%;
+      display: block;
+      transition: transform 280ms ease;
+    }
+
+    .feature-media:hover img {
+      transform: scale(1.015);
+    }
+
+    .feature-copy h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .feature-copy p {
+      color: #b4c1d8;
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    .feature-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .feature-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #dbe5f5;
+    }
+
+    .feature-points li::before {
+      content: '✦';
+      color: var(--accent);
+      font-size: 12px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* Full Thumbnail Strip */
+    .thumb-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .thumb-card {
+      padding: 8px;
+      border-radius: 14px;
+      background: rgba(12, 17, 28, 0.72);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      transition: all 180ms ease;
+    }
+
+    .thumb-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .thumb-card.active {
+      border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+      box-shadow: 0 0 24px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .thumb-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10.6;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .thumb-card span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 10 WebGL Shaders Grid */
+    .shader-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+
+    .shader-card {
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .shader-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .shader-swatch {
+      height: 44px;
+      border-radius: 10px;
+      margin-bottom: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .shader-card h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .shader-card p {
+      font-size: 12px;
+      color: var(--fg-muted);
+      line-height: 1.45;
+    }
+
+    /* Performance & Security Bento */
+    .bento-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      padding: 22px;
+    }
+
+    .metric-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .metric-card p {
+      font-size: 13.5px;
+      color: var(--fg-muted);
+      line-height: 1.55;
+    }
+
+    /* Download Banner & Requirements Split */
+    .download-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--border-subtle));
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--accent) 12%, rgba(15, 21, 34, 0.84)) 0%,
+        rgba(12, 17, 29, 0.86) 100%
+      );
+    }
+
+    .download-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .download-banner-left img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.35));
+    }
+
+    .download-banner-meta h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .download-banner-meta p {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--fg-muted);
+    }
+
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-box {
+      padding: 26px;
+    }
+
+    .info-box h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .req-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      font-size: 14px;
+      color: #cbd6ea;
+    }
+
+    .req-list strong {
+      color: #ffffff;
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .steps-list li {
+      counter-increment: step;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+      color: #cbd6ea;
+    }
+
+    .steps-list li::before {
+      content: '0' counter(step);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      padding: 3px 8px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2f5ff;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(6, 9, 16, 0.78);
+      backdrop-filter: blur(14px);
+      padding: 32px 0;
+      margin-top: 32px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--fg-muted);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fg-primary);
+      font-weight: 600;
+    }
+
+    .footer-brand img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--fg-primary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 180ms ease;
+    }
+
+    .footer-link:hover {
+      border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 6, 12, 0.92);
+      backdrop-filter: blur(18px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1420px;
+      width: 100%;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(15, 21, 34, 0.95);
+      border: 1px solid var(--border-strong);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .feature-stage { grid-template-columns: 1fr; }
+      .bento-4 { grid-template-columns: repeat(2, 1fr); }
+      .shader-grid { grid-template-columns: repeat(2, 1fr); }
+      .thumb-grid { grid-template-columns: repeat(3, 1fr); }
+      .split-2 { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .bento-4, .shader-grid, .thumb-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 44px; }
+      .github-btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Real Live WebGL1 Ambient Engine -->
+  <canvas id="ambient-gl" aria-hidden="true"></canvas>
+  <div class="page-veil" aria-hidden="true"></div>
+
+  <div class="site-shell">
+    <!-- Top Glass Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a class="brand" href="#top">
+          <img src="photos/UltraSteamManager.png" alt="Ultra Steam Manager Logo" />
+          <span class="brand-title">Ultra Steam Manager</span>
+          <span class="badge-sam">SAM</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="#compare" data-i18n="navCompare">So sánh</a>
+          <a href="#modules" data-i18n="navModules">Tính năng</a>
+          <a href="#shaders" data-i18n="navShaders">10 WebGL Shaders</a>
+          <a href="#performance" data-i18n="navPerf">Hiệu năng</a>
+          <a href="#launch" data-i18n="navLaunch">Cài đặt</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch Language">
+            <span id="lang-flag">🇻🇳</span>
+            <span id="lang-label">Tiếng Việt</span>
+          </button>
+          <a class="nav-dl-btn" href="app/UltraSteamManager.exe" download="UltraSteamManager.exe">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-i18n="navDownloadBtn">Tải về</span>
+          </a>
+          <a class="github-btn" href="https://github.com/uziii2208" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>@uziii2208</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-pills">
+            <span class="pill pill--accent"><span class="pulse-dot"></span>Open Beta Version</span>
+            <span class="pill" data-i18n="pillFreeware">100% Freeware · Miễn phí trọn đời</span>
+            <span class="pill">Windows 10 / 11 (x64) · .NET 10 + WebView2</span>
+          </div>
+
+          <h1 data-i18n="heroTitle">Một ứng dụng duy nhất cho toàn bộ hệ sinh thái Steam của bạn.</h1>
+
+          <p class="hero-sub" data-i18n="heroSub">
+            Quản lý thành tựu SAM trực tiếp máy chủ Valve, treo toàn bộ thư viện 24/7 xoay tua 32 game/lô, cày thẻ bài tự động, săn game -100% nhận vĩnh viễn và Discord Rich Presence đích danh từng tựa game — hoàn toàn miễn phí, không quảng cáo, tối ưu sâu RAM &amp; CPU.
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn-primary" href="app/UltraSteamManager.exe" download="UltraSteamManager.exe">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="ctaPrimary">Tải ngay cho Windows (.exe)</span>
+            </a>
+            <a class="btn-secondary" href="#modules" data-i18n="ctaSecondary">Khám phá 5 phân hệ</a>
+            <a class="btn-secondary" href="https://github.com/uziii2208" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="ctaAuthor">Tác giả @uziii2208</span> ↗
+            </a>
+          </div>
+
+          <!-- Live Interactive WebGL Preview Switcher -->
+          <div class="shader-bar" role="group" aria-label="Live WebGL Background Switcher">
+            <span class="shader-bar-label" data-i18n="shaderLiveLabel">Thử nền WebGL1 trực tiếp:</span>
+            <button class="shader-chip active" data-set-shader="aurora" type="button" data-i18n="shAurora">Cực Quang</button>
+            <button class="shader-chip" data-set-shader="synthwave" type="button">Synthwave</button>
+            <button class="shader-chip" data-set-shader="sonMai" type="button" data-i18n="shSonMai">Sơn Mài Hoàng Kim</button>
+          </div>
+
+          <div class="hero-frame">
+            <img
+              src="photos/showcase-dashboard.png"
+              alt="Ultra Steam Manager — Main Library Dashboard with Live Idler, Discord RPC &amp; Polar Aurora WebGL1"
+              data-lightbox="photos/showcase-dashboard.png"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Why This Exists Comparison -->
+      <section class="section" id="compare">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="cmpEyebrow">Thay thế 4 công cụ rời rạc</span>
+            <h2 class="section-title" data-i18n="cmpTitle">Gọn gàng hơn. Nhẹ hơn. Không khóa tính năng.</h2>
+            <p class="section-desc" data-i18n="cmpDesc">
+              Không còn phải mở song song SAM WinForms cũ kỹ, công cụ dòng lệnh treo giờ, tab trình duyệt canh game giảm -100% và script ngoài cho Discord RPC.
+            </p>
+          </div>
+
+          <div class="glass-card table-wrap">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th data-i18n="thCap">Hạng mục</th>
+                  <th data-i18n="thOld">Bộ công cụ rời rạc truyền thống</th>
+                  <th class="col-us">Ultra Steam Manager</th>
+                </tr>
+              </thead>
+              <tbody id="compare-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Product Tour (All 5 Captioned Shots) -->
+      <section class="section" id="modules">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="modEyebrow">Ảnh thực tế sản phẩm</span>
+            <h2 class="section-title" data-i18n="modTitle">5 phân hệ cốt lõi trong một khung cửa sổ Obsidian</h2>
+            <p class="section-desc" data-i18n="modDesc">
+              Chọn từng phân hệ bên dưới hoặc nhấp vào ảnh để phóng to toàn màn hình. Mọi ảnh đều chụp trực tiếp từ ứng dụng thực tế.
+            </p>
+          </div>
+
+          <div class="feature-tabs" id="feature-tabs" role="tablist"></div>
+
+          <article class="glass-card feature-stage" id="feature-stage">
+            <figure class="feature-media" id="stage-media-wrap">
+              <img id="stage-img" src="photos/showcase-dashboard.png" alt="Ultra Steam Manager Preview" />
+            </figure>
+            <div class="feature-copy">
+              <span class="section-eyebrow" id="stage-eyebrow">01 · Command Center</span>
+              <h3 id="stage-title"></h3>
+              <p id="stage-desc"></p>
+              <ul class="feature-points" id="stage-points"></ul>
+              <button class="btn-secondary" id="stage-zoom-btn" type="button" data-i18n="zoomBtn">Phóng to ảnh chất lượng cao</button>
+            </div>
+          </article>
+
+          <div class="thumb-grid" id="thumb-grid"></div>
+        </div>
+      </section>
+
+      <!-- 10 Signature WebGL1 Shaders -->
+      <section class="section" id="shaders">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="shEyebrow">Đồ họa GLSL ES 1.00</span>
+            <h2 class="section-title" data-i18n="shTitle">10 hiệu ứng WebGL độc bản — mở khóa sẵn 100%</h2>
+            <p class="section-desc" data-i18n="shDesc">
+              Mỗi chủ đề là một shader toán học viết riêng với chiều sâu parallax, phản hồi ánh sáng theo chuột và khử banding ACES — không phải đổi màu nền đơn điệu.
+            </p>
+          </div>
+
+          <div class="shader-grid" id="shader-grid"></div>
+        </div>
+      </section>
+
+      <!-- Task Manager RAM & CPU Engineering -->
+      <section class="section" id="performance">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="perfEyebrow">Kỹ thuật tối ưu Task Manager</span>
+            <h2 class="section-title" data-i18n="perfTitle">Chạy nền êm ái — không cướp FPS khi vào game thật</h2>
+            <p class="section-desc" data-i18n="perfDesc">
+              Mọi chi tiết từ Garbage Collector .NET 10, tiến trình WebView2 cho tới bộ vẽ WebGL đều được tối ưu để ăn ít RAM &amp; CPU nhất có thể.
+            </p>
+          </div>
+
+          <div class="bento-4" id="perf-grid"></div>
+        </div>
+      </section>
+
+      <!-- System Requirements & Quick Launch -->
+      <section class="section" id="launch">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-eyebrow" data-i18n="launchEyebrow">Yêu cầu &amp; Khởi chạy</span>
+            <h2 class="section-title" data-i18n="launchTitle">Cài đặt gọn nhẹ trong 30 giây trên Windows</h2>
+            <p class="section-desc" data-i18n="launchDesc">
+              Phần mềm phát hành miễn phí trọn đời (100% Freeware) cho Windows 10 &amp; Windows 11 x64. Không cần cài Steam để treo game hay chỉnh thành tựu SAM.
+            </p>
+          </div>
+
+          <div class="glass-card download-banner">
+            <div class="download-banner-left">
+              <img src="photos/UltraSteamManager.png" alt="Ultra Steam Manager" />
+              <div class="download-banner-meta">
+                <h3>UltraSteamManager.exe</h3>
+                <p data-i18n="dlCardMeta">Open Beta Version · Windows 10 / 11 (x64) · 10.9 MB Single-File .exe · 100% Freeware</p>
+              </div>
+            </div>
+            <a class="btn-primary" href="app/UltraSteamManager.exe" download="UltraSteamManager.exe">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="dlCardBtn">Tải xuống UltraSteamManager.exe</span>
+            </a>
+          </div>
+
+          <div class="split-2">
+            <div class="glass-card info-box">
+              <h3 data-i18n="reqHeading">Yêu cầu hệ thống</h3>
+              <ul class="req-list" id="req-list"></ul>
+            </div>
+
+            <div class="glass-card info-box">
+              <h3 data-i18n="stepsHeading">3 bước bắt đầu ngay</h3>
+              <ol class="steps-list" id="steps-list"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="photos/UltraSteamManager.png" alt="Ultra Steam Manager" />
+          <span data-i18n="footerCopy">Ultra Steam Manager · Open Beta Version · 100% Freeware (All Rights Reserved)</span>
+        </div>
+        <a class="footer-link" href="https://github.com/uziii2208" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.7 5.39-5.27 5.67.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>@uziii2208 · github.com/uziii2208</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+      <img id="lightbox-img" src="photos/showcase-dashboard.png" alt="Full Resolution Product Screenshot" />
+    </div>
+  </div>
+
+  <script>
+    // ─── Bilingual Content Dictionary (VI & EN) ───────────────────────────────
+    const I18N = {
+      vi: {
+        metaTitle: 'Ultra Steam Manager — Open Beta Version | SAM, Treo Game, Cày Thẻ & Discord RPC',
+        metaDesc: 'Ultra Steam Manager (Open Beta Version) bởi @uziii2208 — Phần mềm miễn phí 100% cho Windows: Quản lý thành tựu SAM, treo toàn bộ game 24/7, cày thẻ bài Steam, săn game free -100% và Discord Rich Presence.',
+        flag: '🇻🇳',
+        langLabel: 'Tiếng Việt',
+        navCompare: 'So sánh',
+        navModules: 'Tính năng',
+        navShaders: '10 WebGL Shaders',
+        navPerf: 'Hiệu năng',
+        navLaunch: 'Tải về',
+        navDownloadBtn: 'Tải về',
+        pillFreeware: '100% Freeware · Miễn phí trọn đời',
+        heroTitle: 'Một ứng dụng duy nhất cho toàn bộ hệ sinh thái Steam của bạn.',
+        heroSub: 'Quản lý thành tựu SAM trực tiếp máy chủ Valve, treo toàn bộ thư viện 24/7 xoay tua 32 game/lô, cày thẻ bài tự động, săn game -100% nhận vĩnh viễn và Discord Rich Presence đích danh từng tựa game — miễn phí trọn đời, không quảng cáo, tối ưu sâu RAM & CPU.',
+        ctaPrimary: 'Tải ngay cho Windows (.exe)',
+        ctaSecondary: 'Xem 5 phân hệ thực tế',
+        ctaAuthor: 'Tác giả @uziii2208',
+        dlCardMeta: 'Open Beta Version · Windows 10 / 11 (x64) · 10.9 MB Single-File .exe · 100% Freeware',
+        dlCardBtn: 'Tải xuống UltraSteamManager.exe',
+        shaderLiveLabel: 'Thử nền WebGL1 trực tiếp:',
+        shAurora: 'Cực Quang',
+        shSonMai: 'Sơn Mài Hoàng Kim',
+        cmpEyebrow: 'Thay thế 4 công cụ rời rạc',
+        cmpTitle: 'Gọn gàng hơn. Nhẹ hơn. Không khóa tính năng.',
+        cmpDesc: 'Không còn phải mở song song SAM WinForms cũ kỹ, công cụ dòng lệnh treo giờ, tab trình duyệt canh game giảm -100% và script ngoài cho Discord RPC.',
+        thCap: 'Hạng mục',
+        thOld: 'Bộ công cụ rời rạc truyền thống',
+        compareRows: [
+          ['Thành tựu & Stats (SAM)', 'Giao diện WinForms cũ, danh sách phẳng khó lọc', 'Đồng bộ trực tiếp EMsg.ClientStoreUserStats2, hào quang 5 bậc hiếm, mở hẹn giờ tự nhiên'],
+          ['Treo Toàn Bộ Thư Viện', 'Giới hạn 32 game hoặc mở nhiều tiến trình tốn RAM', 'Chạy nội bộ 1 kết nối SteamKit2 CM, nút Treo tất cả xoay tua 32 game/lô tự động'],
+          ['Cày Thẻ Bài Steam', 'Tự sửa file cấu hình JSON và kiểm tra badge thủ công', 'Tích hợp sẵn máy quét thẻ rơi + hàng đợi cày tự động trong UI'],
+          ['Săn Game Free -100%', 'Tự canh Reddit / SteamDB mỗi ngày', 'Quét trực tiếp Steam Store 0₫ nhận vĩnh viễn + bấm Nhận 1 chạm qua SteamKit2'],
+          ['Discord Rich Presence', 'Hay hiện nhầm game khi treo cùng lúc nhiều trò', 'Ghim đích danh 1 tựa game bất kỳ kèm ảnh bìa gốc & đồng hồ chơi qua Discord IPC'],
+          ['Mức ăn RAM & GPU', 'Nặng như Electron hoặc đốt GPU kể cả khi chơi game', '.NET 10 Workstation GC, ngủ đông WebView2 xuống Tray, 0% GPU khi Alt-Tab vào game'],
+        ],
+        modEyebrow: 'Ảnh thực tế sản phẩm',
+        modTitle: '5 phân hệ cốt lõi trong một khung cửa sổ Obsidian',
+        modDesc: 'Chuyển giữa các phân hệ bên dưới hoặc bấm trực tiếp vào hình để xem phóng to sắc nét.',
+        zoomBtn: 'Phóng to ảnh chất lượng cao',
+        modules: [
+          {
+            id: 'dashboard',
+            tab: '01 · Thư viện & Treo Game',
+            eyebrow: '01 · Command Center · Polar Aurora WebGL1',
+            title: 'Quản lý toàn bộ thư viện & treo không giới hạn',
+            desc: 'Tất cả tựa game trong tài khoản Steam hiển thị dưới dạng poster sắc nét trên nền kính mờ obsidian. Treo từng game hoặc bấm Treo tất cả hàng trăm tựa game cùng lúc.',
+            img: 'photos/showcase-dashboard.png',
+            points: [
+              'Xoay tua thông minh 32 game/lô mỗi 15 phút trên đúng 1 socket SteamKit2 duy nhất.',
+              'Ghim Discord Rich Presence trực tiếp trên từng thẻ game với đồng hồ đếm giờ thật.',
+              'Tìm kiếm tiếng Việt không dấu, chịu lỗi chính tả (fuzzy) phản hồi tức thì.',
+            ],
+          },
+          {
+            id: 'sam',
+            tab: '02 · Thành tựu SAM',
+            eyebrow: '02 · Next-Gen SAM · EMsg.ClientStoreUserStats2',
+            title: 'Chỉnh Thành tựu & Thống kê không cần tải game',
+            desc: 'Giao tiếp trực tiếp với Valve User Game Stats và tự xử lý crc_stats. Không cần tải hàng trăm GB game vẫn xem, mở khóa hoặc khóa thành tựu chính xác.',
+            img: 'photos/showcase-sam.png',
+            points: [
+              'Hệ thống hào quang 5 cấp độ hiếm (Huyền thoại <1%, Sử thi, Hiếm, Ít gặp, Phổ biến).',
+              'Làm mờ mô tả thành tựu ẩn chống spoil, bộ lọc nhanh Mở / Khóa / Ẩn.',
+              'Hỗ trợ chỉnh sửa chỉ số int/float và chế độ Mở thành tựu hẹn giờ giãn cách tự nhiên.',
+            ],
+          },
+          {
+            id: 'webgl',
+            tab: '03 · 10 Hiệu ứng WebGL',
+            eyebrow: '03 · Live WebGL1 Studio · Outrun Synthwave',
+            title: '10 Shader GLSL độc bản & xem thử tức thì',
+            desc: 'Không gian tùy biến giao diện với khung Live Preview phản ứng theo chuột ngay trong Cài đặt. Toàn bộ 18 chủ đề và 9 bộ font tiếng Việt đều miễn phí 100%.',
+            img: 'photos/showcase-webgl-studio.png',
+            points: [
+              'Di chuột qua thẻ để đổi shader dưới 1 ms trên cùng 1 ngữ cảnh WebGL1.',
+              'Thanh chỉnh Cường độ (30%–135%), tốc độ 24/30/60 FPS và bật/tắt Mouse Parallax.',
+              'Tự dừng hoàn toàn về 0% GPU/CPU ngay khi cửa sổ ẩn hoặc bạn Alt-Tab chơi game.',
+            ],
+          },
+          {
+            id: 'free',
+            tab: '04 · Săn Game Free -100%',
+            eyebrow: '04 · -100% Giveaway Radar · Sơn Mài Hoàng Kim',
+            title: 'Phát hiện game giảm -100% & nhận vĩnh viễn 1 chạm',
+            desc: 'Radar cập nhật trực tiếp các đợt tặng game/DLC trả phí giảm 100% (0₫ giữ vĩnh viễn) cùng top game Free-to-Play đang nổi trên Steam Store.',
+            img: 'photos/showcase-free-games.png',
+            points: [
+              'Hiển thị rõ giá gốc, thời hạn kết thúc sự kiện và nút Nhận vào tài khoản ngay lập tức.',
+              'Cấp giấy phép trực tiếp qua SteamKit2 FreeLicense mà không cần mở trình duyệt web.',
+              'Hỗ trợ song ngữ hoàn chỉnh Tiếng Việt & English đổi nóng không cần khởi động lại.',
+            ],
+          },
+          {
+            id: 'signin',
+            tab: '05 · Đăng nhập & Bảo mật',
+            eyebrow: '05 · Local-First Vault · Vịnh Hạ Long WebGL1',
+            title: 'Đăng nhập QR Steam Guard, 2FA hoặc gắn Steam cục bộ',
+            desc: 'Quét mã QR bằng điện thoại, đăng nhập truyền thống có Steam Guard, hoặc tự động nhận tài khoản từ Steam Client đang cài trên máy.',
+            img: 'photos/showcase-signin.png',
+            points: [
+              'Refresh token mã hóa cục bộ bằng Windows DPAPI gắn riêng với user Windows của bạn.',
+              'Kết nối thẳng tới máy chủ Valve CM — không qua máy chủ trung gian, không telemetry.',
+              'Lưu và chuyển đổi qua lại nhiều tài khoản Steam chỉ bằng 1 cú nhấp chuột.',
+            ],
+          },
+        ],
+        shEyebrow: 'Đồ họa GLSL ES 1.00',
+        shTitle: '10 hiệu ứng WebGL độc bản — mở khóa sẵn 100%',
+        shDesc: 'Mỗi chủ đề là một shader toán học viết riêng với chiều sâu parallax, phản hồi ánh sáng theo chuột và khử banding ACES — không phải đổi màu nền đơn điệu.',
+        shaders: [
+          ['Sơn Mài Hoàng Kim', 'Vân sơn son Urushi bóng gương + 3 tầng vảy vàng 24K & xà cừ.', 'linear-gradient(135deg,#120606,#5a100e,#eab308)'],
+          ['Vịnh Hạ Long', '3 tầng núi đá vôi parallax, sương ngọc & sóng lân tinh theo chuột.', 'linear-gradient(135deg,#050e10,#0f3538,#2dd4bf)'],
+          ['Cực Quang', '3 dải rèm từ trường 3D chuyển sắc ngọc – lam – tím trên đỉnh tuyết.', 'linear-gradient(135deg,#060b12,#102a38,#34d399)'],
+          ['Synthwave', 'Mặt trời cắt scanline, núi lưới wireframe & sàn laser 3D chạy vô tận.', 'linear-gradient(135deg,#0b0616,#2c104f,#e879f9)'],
+          ['Tinh Vân', 'Cột khí vũ trụ xoắn ốc, sao tia nhiễu xạ 4 cánh & sao băng định kỳ.', 'linear-gradient(135deg,#070612,#1e1445,#a78bfa)'],
+          ['Tàn Lửa', 'Khe nham thạch Voronoi rực đỏ & 4 tầng tia lửa né trỏ chuột.', 'linear-gradient(135deg,#0d0705,#36160b,#fb923c)'],
+          ['Vực Thẳm', 'Tia nắng god-rays đáy biển, lưới khúc xạ Voronoi & sinh vật phát quang.', 'linear-gradient(135deg,#040a12,#0c2842,#22d3ee)'],
+          ['Hoa Anh Đào', 'Trăng đêm sương tím & 4 tầng cánh anh đào SDF xoay theo gió chuột.', 'linear-gradient(135deg,#0d080e,#2f1433,#f472b6)'],
+          ['Mạch Cyber', 'Đường mạch PCB vát 45°, xung dữ liệu ngọc & sóng radar EMI.', 'linear-gradient(135deg,#050c09,#0f2d20,#10b981)'],
+          ['Hoàng Kim Đen', 'Lụa đá obsidian chải xước & dải vàng 24K phản xạ kim loại GGX.', 'linear-gradient(135deg,#090806,#292112,#eab308)'],
+        ],
+        perfEyebrow: 'Kỹ thuật tối ưu Task Manager',
+        perfTitle: 'Chạy nền êm ái — không cướp FPS khi vào game thật',
+        perfDesc: 'Mọi chi tiết từ Garbage Collector .NET 10, tiến trình WebView2 cho tới bộ vẽ WebGL đều được tối ưu để ăn ít RAM & CPU nhất có thể.',
+        perfCards: [
+          ['.NET 10 Workstation GC', '-80 đến 250 MB', 'Tắt Server GC mặc định để tránh cấp phát hàng chục heap theo số luồng CPU, giữ tiến trình backend gọn nhẹ.'],
+          ['WebView2 Tray Hibernate', 'TrySuspendAsync', 'Thu nhỏ xuống khay hệ thống tự đưa WebView2 về chế độ Low Memory, tạm ngưng renderer và thu hồi working set.'],
+          ['Gaming Auto-Pause', '0% GPU / CPU', 'Toàn bộ 10 shader WebGL tự đóng băng lập tức khi ẩn cửa sổ hoặc Alt-Tab vào game toàn màn hình.'],
+          ['DPAPI Local Vault', '0% Telemetry', 'Token mã hóa trực tiếp bằng Windows DPAPI cục bộ, tải ảnh bìa 1x (-75% RAM ảnh) và tải lười danh mục Discord.'],
+        ],
+        launchEyebrow: 'Yêu cầu & Khởi chạy',
+        launchTitle: 'Gọn nhẹ, mở là chạy ngay trên Windows',
+        launchDesc: 'Phát hành miễn phí 100% (Freeware) cho Windows 10 & Windows 11 64-bit. Không quảng cáo, không đăng ký tài khoản phụ.',
+        reqHeading: 'Yêu cầu hệ thống',
+        reqs: [
+          '<strong>Hệ điều hành:</strong> Windows 10 (1903+) hoặc Windows 11 (x64)',
+          '<strong>Môi trường chạy:</strong> .NET 10 Desktop Runtime &amp; Microsoft Edge WebView2 Runtime (có sẵn trên Windows 11)',
+          '<strong>Tùy chọn:</strong> Steam Desktop Client (nếu gắn tài khoản cục bộ) &amp; Discord Desktop (nếu dùng Discord RPC)',
+          '<strong>Phiên bản hiện tại:</strong> <code>Open Beta Version</code> — Miễn phí trọn đời (Freeware)',
+        ],
+        stepsHeading: '3 bước bắt đầu ngay',
+        steps: [
+          'Bấm nút tải trực tiếp tệp <code>UltraSteamManager.exe</code> ở trên (Windows 10/11 x64).',
+          'Mở <code>UltraSteamManager.exe</code> để khởi chạy cửa sổ không viền (hỗ trợ ẩn xuống Khay hệ thống).',
+          'Đăng nhập bằng <strong>QR Steam Guard</strong>, <strong>Tài khoản/Mật khẩu</strong> hoặc chọn <strong>Steam Client cục bộ</strong> và trải nghiệm.',
+        ],
+        footerCopy: 'Ultra Steam Manager · Open Beta Version · 100% Freeware (Bảo lưu mọi quyền)',
+      },
+      en: {
+        metaTitle: 'Ultra Steam Manager — Open Beta Version | Steam SAM, Idler, Card Farmer & Discord RPC',
+        metaDesc: 'Ultra Steam Manager (Open Beta Version) by @uziii2208 — 100% freeware Windows desktop suite for Steam Achievement Manager (SAM), 24/7 unlimited game idling, trading card farming, -100% giveaway radar, and per-game Discord RPC.',
+        flag: '🇺🇸',
+        langLabel: 'English',
+        navCompare: 'Compare',
+        navModules: 'Features',
+        navShaders: '10 WebGL Shaders',
+        navPerf: 'Performance',
+        navLaunch: 'Download',
+        navDownloadBtn: 'Download',
+        pillFreeware: '100% Freeware · Free Forever',
+        heroTitle: 'One obsidian desktop client for your entire Steam library.',
+        heroSub: 'Direct Valve UGS Achievement & Stat Manager (SAM), 1-click unlimited 24/7 game idling with 32-slot batch rotation, automated trading card farming, live -100% free-to-keep giveaway radar, and per-game Discord Rich Presence — 100% freeware, zero ads, engineered for low RAM & CPU.',
+        ctaPrimary: 'Download for Windows (.exe)',
+        ctaSecondary: 'Explore 5 Core Modules',
+        ctaAuthor: 'By @uziii2208',
+        dlCardMeta: 'Open Beta Version · Windows 10 / 11 (x64) · 10.9 MB Single-File .exe · 100% Freeware',
+        dlCardBtn: 'Download UltraSteamManager.exe',
+        shaderLiveLabel: 'Try live WebGL1 backdrop:',
+        shAurora: 'Polar Aurora',
+        shSonMai: 'Imperial Lacquer',
+        cmpEyebrow: 'Replaces 4 Legacy Tools',
+        cmpTitle: 'Cleaner. Lighter. Zero locked features.',
+        cmpDesc: 'Stop juggling a 2014 WinForms SAM binary, headless CLI idlers, SteamDB giveaway bookmarks, and flaky third-party Discord RPC scripts.',
+        thCap: 'Capability',
+        thOld: 'Traditional Multi-Tool Setup',
+        compareRows: [
+          ['Achievements & Stats (SAM)', 'Legacy WinForms binary, flat list, no rarity context', 'Direct EMsg.ClientStoreUserStats2 sync, 5-tier rarity glow, natural Timed Unlocker'],
+          ['Unlimited Library Idling', '32-game cap or heavy per-game helper processes', 'Single in-process SteamKit2 CM socket with 1-click Idle All & 32-slot auto rotation'],
+          ['Steam Card Farming', 'Manual JSON configs & external badge checks', 'Built-in badge drop scanner + automated farming queue inside one UI'],
+          ['-100% Giveaway Radar', 'Checking Reddit / SteamDB manually every day', 'Live Steam Store -100% free-to-keep scanner with 1-click SteamKit2 FreeLicense claim'],
+          ['Discord Rich Presence', 'Shows the wrong game when idling multiple titles', 'Pin any specific title via Windows Discord IPC with authentic cover & elapsed timer'],
+          ['RAM & GPU Footprint', 'Electron memory bloat or 24/7 idle GPU burn', '.NET 10 Workstation GC, WebView2 tray hibernation, 0% GPU auto-pause while gaming'],
+        ],
+        modEyebrow: 'Real Product Captures',
+        modTitle: '5 core modules inside one frameless obsidian window',
+        modDesc: 'Switch through each module below or click any visual to inspect it in full-resolution lightbox view.',
+        zoomBtn: 'Inspect Full Resolution',
+        modules: [
+          {
+            id: 'dashboard',
+            tab: '01 · Library & Idler',
+            eyebrow: '01 · Command Center · Polar Aurora WebGL1',
+            title: 'Your Entire Steam Library & Unlimited 24/7 Idling',
+            desc: 'Browse your entire Steam collection in crisp cover art over translucent obsidian glass. Idle individual games or trigger 1-Click Idle All across hundreds of titles.',
+            img: 'photos/showcase-dashboard.png',
+            points: [
+              'Automatic 32-slot batch rotation every 15 minutes over a single SteamKit2 CM socket.',
+              'Pin per-game Discord Rich Presence directly from any game card with live elapsed time.',
+              'Typo-tolerant fuzzy search with instant filtering by achievements, idling, or card drops.',
+            ],
+          },
+          {
+            id: 'sam',
+            tab: '02 · Next-Gen SAM',
+            eyebrow: '02 · Next-Gen SAM · EMsg.ClientStoreUserStats2',
+            title: 'Edit Achievements & Stats Without Installing the Game',
+            desc: 'Communicates directly with Valve User Game Stats with automatic crc_stats handling — inspect, unlock, or lock achievements without downloading a 120 GB game.',
+            img: 'photos/showcase-sam.png',
+            points: [
+              '5-tier global rarity glow (Legendary <1%, Epic, Rare, Uncommon, Common).',
+              'Spoiler-blur protection for hidden achievements + instant All / Unlocked / Locked / Hidden filters.',
+              'Edit numeric int/float stats or schedule randomized intervals via the Timed Unlocker.',
+            ],
+          },
+          {
+            id: 'webgl',
+            tab: '03 · 10 WebGL Shaders',
+            eyebrow: '03 · Live WebGL1 Studio · Outrun Synthwave',
+            title: '10 Procedural GLSL Shaders with Live Tuning',
+            desc: 'Customize your workspace with a real-time interactive WebGL preview stage inside Settings. All 18 themes, 10 shaders, and 9 fonts ship 100% unlocked.',
+            img: 'photos/showcase-webgl-studio.png',
+            points: [
+              'Hover any animated theme card for instant <1 ms program hot-swap on a single WebGL1 context.',
+              'Live controls for Shader Intensity (30%–135%), 24/30/60 FPS pacing, and Mouse Parallax.',
+              'Automatically freezes to 0% GPU/CPU the moment the window hides or you Alt-Tab into a game.',
+            ],
+          },
+          {
+            id: 'free',
+            tab: '04 · -100% Giveaways',
+            eyebrow: '04 · -100% Giveaway Radar · Imperial Lacquer',
+            title: 'Catch Paid Steam Drops at -100% Before They Expire',
+            desc: 'Continuously scans Steam Store promotions for paid games & DLCs temporarily discounted to free-to-keep alongside trending Free-to-Play titles.',
+            img: 'photos/showcase-free-games.png',
+            points: [
+              'Displays original price, live event countdown, and a 1-Click Claim button.',
+              'Grants licenses straight into your Steam account via SteamKit2 — zero browser tabs.',
+              'Instant live switching between Vietnamese and English with zero restart.',
+            ],
+          },
+          {
+            id: 'signin',
+            tab: '05 · Local-First Auth',
+            eyebrow: '05 · Local-First Vault · Ha Long Bioluminescence',
+            title: 'Steam Guard QR, 2FA Credentials, or Local Client Attach',
+            desc: 'Authenticate directly with Valve CM servers by scanning a Steam Guard QR code, entering 2FA credentials, or attaching to your local Steam Desktop Client.',
+            img: 'photos/showcase-signin.png',
+            points: [
+              'Refresh tokens encrypted strictly on-device with Windows DPAPI tied to your Windows user.',
+              'Zero proxy servers, zero analytics, zero remote telemetry — direct Valve encrypted channels.',
+              'Save multiple Steam accounts and switch between them in one click.',
+            ],
+          },
+        ],
+        shEyebrow: 'Procedural GLSL ES 1.00',
+        shTitle: '10 signature WebGL1 shaders — 100% unlocked',
+        shDesc: 'Each animated theme runs its own hand-crafted single-pass fragment shader with parallax depth, pointer-driven lighting, and ACES filmic tonemapping.',
+        shaders: [
+          ['Imperial Lacquer', 'Glossy Urushi crimson folds + 3 layers of 24K gold leaf & mother-of-pearl.', 'linear-gradient(135deg,#120606,#5a100e,#eab308)'],
+          ['Ha Long Bay', '3-layer limestone karst parallax, emerald mist & bioluminescent ripples.', 'linear-gradient(135deg,#050e10,#0f3538,#2dd4bf)'],
+          ['Polar Aurora', '3D magnetic curtains shifting emerald to violet over a snowy arctic ridge.', 'linear-gradient(135deg,#060b12,#102a38,#34d399)'],
+          ['Outrun Synthwave', 'Scanline-sliced neon sun, wireframe peaks & perspective laser grid.', 'linear-gradient(135deg,#0b0616,#2c104f,#e879f9)'],
+          ['Cosmic Nebula', 'Spiral ionized dust clouds, 4-point diffraction hero stars & meteors.', 'linear-gradient(135deg,#070612,#1e1445,#a78bfa)'],
+          ['Molten Ember', 'Glowing Voronoi magma fissures & 4 parallax layers of swirling sparks.', 'linear-gradient(135deg,#0d0705,#36160b,#fb923c)'],
+          ['Pelagic Abyss', 'Cathedral underwater god-rays, dual Voronoi caustics & glowing plankton.', 'linear-gradient(135deg,#040a12,#0c2842,#22d3ee)'],
+          ['Midnight Sakura', 'Moonlit plum sky & 4 depth layers of tumbling SDF sakura petals.', 'linear-gradient(135deg,#0d080e,#2f1433,#f472b6)'],
+          ['Cybernetic Circuit', '45° silicon PCB traces, racing emerald packets & EMI pointer radar.', 'linear-gradient(135deg,#050c09,#0f2d20,#10b981)'],
+          ['Obsidian Bullion', 'Brushed dark obsidian silk & molten 24K champagne gold GGX reflections.', 'linear-gradient(135deg,#090806,#292112,#eab308)'],
+        ],
+        perfEyebrow: 'Engineered for Task Manager',
+        perfTitle: 'Featherweight in the background — zero FPS tax in game',
+        perfDesc: 'From .NET 10 Workstation GC to WebView2 tray suspension and gaming-aware WebGL throttling, every layer minimizes RAM and CPU overhead.',
+        perfCards: [
+          ['.NET 10 Workstation GC', '-80 to 250 MB', 'Disables multi-core Server GC heap hoarding so the local SteamKit2 engine stays compact on high-core gaming PCs.'],
+          ['WebView2 Hibernation', 'TrySuspendAsync', 'Minimizing to system tray sets WebView2 to Low memory target, suspends the renderer, and trims working set RAM.'],
+          ['Gaming Auto-Pause', '0% GPU / CPU', 'All 10 WebGL shaders freeze instantly when hidden or unfocused (Alt-Tab into a game) and recover from DX/Vulkan context loss.'],
+          ['DPAPI Local Vault', '0% Telemetry', 'Windows DPAPI encrypted credentials, 1x artwork decoding (-75% image RAM), and lazy-loaded 85k Discord catalog.'],
+        ],
+        launchEyebrow: 'Requirements & Launch',
+        launchTitle: 'Ready to run in 30 seconds on Windows',
+        launchDesc: 'Distributed as 100% Freeware for Windows 10 & Windows 11 (64-bit). Zero paywalls, zero ads, no extra account required.',
+        reqHeading: 'System Requirements',
+        reqs: [
+          '<strong>OS:</strong> Windows 10 (1903+) or Windows 11 (x64)',
+          '<strong>Runtime:</strong> .NET 10 Desktop Runtime &amp; Microsoft Edge WebView2 Runtime (pre-installed on Windows 11)',
+          '<strong>Optional:</strong> Steam Desktop Client (for Local Attach) &amp; Discord Desktop (for Discord Rich Presence)',
+          '<strong>Current Release:</strong> <code>Open Beta Version</code> — 100% Freeware Forever',
+        ],
+        stepsHeading: '3 Steps to Launch',
+        steps: [
+          'Click the direct download button above to save <code>UltraSteamManager.exe</code> (Windows 10/11 x64).',
+          'Run <code>UltraSteamManager.exe</code> directly (frameless native window with System Tray hibernation).',
+          'Sign in with <strong>Steam Guard QR</strong>, <strong>Credentials</strong>, or <strong>Local Steam Client</strong> and take control.',
+        ],
+        footerCopy: 'Ultra Steam Manager · Open Beta Version · 100% Freeware (All Rights Reserved)',
+      },
+    }
+
+    // ─── State & Renderers ────────────────────────────────────────────────────
+    const urlLang = new URLSearchParams(window.location.search).get('lang')
+    let currentLang = urlLang === 'en' ? 'en' : urlLang === 'vi' ? 'vi' : (localStorage.getItem('usm_showcase_lang') || 'vi')
+    if (currentLang !== 'vi' && currentLang !== 'en') currentLang = 'vi'
+    let activeModuleIdx = 0
+
+    function renderAll() {
+      const t = I18N[currentLang]
+      document.documentElement.lang = currentLang
+      document.title = t.metaTitle
+      const metaDesc = document.querySelector('meta[name="description"]')
+      if (metaDesc) metaDesc.setAttribute('content', t.metaDesc)
+
+      document.getElementById('lang-flag').textContent = t.flag
+      document.getElementById('lang-label').textContent = t.langLabel
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n')
+        if (key && typeof t[key] === 'string') {
+          el.textContent = t[key]
+        }
+      })
+
+      // Compare table
+      document.getElementById('compare-body').innerHTML = t.compareRows
+        .map(([cap, oldText, usText]) => `<tr><td class="cap">${cap}</td><td class="old">${oldText}</td><td class="us">${usText}</td></tr>`)
+        .join('')
+
+      // Feature tabs & thumbs
+      const tabsEl = document.getElementById('feature-tabs')
+      tabsEl.innerHTML = t.modules
+        .map((m, i) => `<button type="button" role="tab" aria-selected="${i === activeModuleIdx}" class="feature-tab ${i === activeModuleIdx ? 'active' : ''}" data-mod-idx="${i}">${m.tab}</button>`)
+        .join('')
+
+      const thumbsEl = document.getElementById('thumb-grid')
+      thumbsEl.innerHTML = t.modules
+        .map((m, i) => `<button type="button" class="thumb-card ${i === activeModuleIdx ? 'active' : ''}" data-mod-idx="${i}"><img src="${m.img}" alt="${m.title}" loading="lazy" /><span>${m.tab}</span></button>`)
+        .join('')
+
+      renderActiveModule()
+
+      // 10 Shaders Grid
+      document.getElementById('shader-grid').innerHTML = t.shaders
+        .map(([name, desc, grad]) => `<div class="shader-card"><div class="shader-swatch" style="background:${grad}"></div><h4>${name}</h4><p>${desc}</p></div>`)
+        .join('')
+
+      // Performance Bento
+      document.getElementById('perf-grid').innerHTML = t.perfCards
+        .map(([tag, val, desc]) => `<div class="glass-card metric-card"><span class="metric-tag">${tag}</span><div class="metric-val">${val}</div><p>${desc}</p></div>`)
+        .join('')
+
+      // Requirements & Steps
+      document.getElementById('req-list').innerHTML = t.reqs.map((r) => `<li>${r}</li>`).join('')
+      document.getElementById('steps-list').innerHTML = t.steps.map((s) => `<li><span>${s}</span></li>`).join('')
+    }
+
+    function renderActiveModule() {
+      const m = I18N[currentLang].modules[activeModuleIdx]
+      const img = document.getElementById('stage-img')
+      img.src = m.img
+      img.alt = m.title
+      img.setAttribute('data-lightbox', m.img)
+      document.getElementById('stage-eyebrow').textContent = m.eyebrow
+      document.getElementById('stage-title').textContent = m.title
+      document.getElementById('stage-desc').textContent = m.desc
+      document.getElementById('stage-points').innerHTML = m.points.map((p) => `<li>${p}</li>`).join('')
+
+      document.querySelectorAll('[data-mod-idx]').forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-mod-idx'))
+        btn.classList.toggle('active', idx === activeModuleIdx)
+        if (btn.getAttribute('role') === 'tab') {
+          btn.setAttribute('aria-selected', String(idx === activeModuleIdx))
+        }
+      })
+    }
+
+    document.addEventListener('click', (e) => {
+      const modBtn = e.target.closest('[data-mod-idx]')
+      if (modBtn) {
+        activeModuleIdx = Number(modBtn.getAttribute('data-mod-idx'))
+        renderActiveModule()
+        return
+      }
+      const zoomEl = e.target.closest('[data-lightbox]')
+      if (zoomEl) {
+        openLightbox(zoomEl.getAttribute('data-lightbox'))
+        return
+      }
+      if (e.target.closest('#stage-zoom-btn')) {
+        openLightbox(I18N[currentLang].modules[activeModuleIdx].img)
+      }
+    })
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'vi' ? 'en' : 'vi'
+      localStorage.setItem('usm_showcase_lang', currentLang)
+      renderAll()
+    })
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox')
+    const lightboxImg = document.getElementById('lightbox-img')
+    function openLightbox(src) {
+      lightboxImg.src = src
+      lightbox.classList.add('open')
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open')
+    }
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox)
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox() })
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox() })
+
+    renderAll()
+
+    // ─── Lightweight Inline WebGL1 Engine (3 Real App Shaders) ────────────────
+    ;(function initWebGL() {
+      const canvas = document.getElementById('ambient-gl')
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' })
+      if (!gl) return
+
+      const VS = `attribute vec2 a_pos; varying vec2 v_uv; void main(){ v_uv = a_pos * 0.5 + 0.5; gl_Position = vec4(a_pos, 0.0, 1.0); }`
+      const COMMON = `
+        precision highp float;
+        varying vec2 v_uv;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform vec2 u_mouse;
+        float ss(float a, float b, float x){ float k = clamp((x - a) / (b - a), 0.0, 1.0); return k * k * (3.0 - 2.0 * k); }
+        float hash21(vec2 p){ p = fract(p * vec2(127.1, 311.7)); p += dot(p, p + 34.23); return fract(p.x * p.y); }
+        float noise2d(vec2 p){ vec2 i = floor(p), f = fract(p), u = f*f*(3.0-2.0*f); return mix(mix(hash21(i), hash21(i+vec2(1,0)), u.x), mix(hash21(i+vec2(0,1)), hash21(i+vec2(1,1)), u.x), u.y); }
+        float fbm(vec2 p){ float v=0.0, a=0.5; mat2 r=mat2(0.8,-0.6,0.6,0.8); for(int i=0;i<4;i++){ v+=a*noise2d(p); p=r*p*2.03+vec2(1.7,9.2); a*=0.5; } return v; }
+        vec3 tonemap(vec3 c){ c=max(c,0.0); return clamp((c*(2.51*c+0.03))/(c*(2.43*c+0.59)+0.14),0.0,1.0); }
+      `
+      const SHADERS = {
+        aurora: COMMON + `
+          void main(){
+            vec2 uv = v_uv; float asp = u_res.x / u_res.y; vec2 m = u_mouse - 0.5; float t = u_time;
+            vec3 col = mix(vec3(0.005,0.012,0.028), vec3(0.012,0.032,0.056), 1.0 - uv.y);
+            for(int k=0;k<3;k++){
+              float fk = float(k), x = uv.x * asp + m.x * (0.12 + fk * 0.07);
+              float base = 0.48 + fk*0.09 + 0.08*sin(x*(1.3+fk*0.4)+t*(0.12+fk*0.04)+fk*2.0) + 0.06*fbm(vec2(x*1.4+t*0.05, fk*3.0));
+              float dy = uv.y - base;
+              float curtain = ss(-0.015, 0.0, dy) * exp(-max(dy, 0.0) * (4.4 - fk * 0.7));
+              float rays = (0.45 + 0.55 * noise2d(vec2(x*26.0+t*0.24*(fk+1.0), t*0.18+fk*9.0)));
+              float h = clamp(dy * 3.1, 0.0, 1.0);
+              vec3 c = mix(vec3(0.14,0.96,0.56), vec3(0.06,0.58,0.78), ss(0.0, 0.35, h));
+              c = mix(c, vec3(0.56,0.18,0.82), ss(0.32, 0.9, h));
+              col += c * curtain * rays * (0.46 - fk * 0.09);
+            }
+            gl_FragColor = vec4(tonemap(col), 1.0);
+          }`,
+        synthwave: COMMON + `
+          void main(){
+            vec2 uv = v_uv; float asp = u_res.x / u_res.y; vec2 m = u_mouse - 0.5; float t = u_time;
+            float hz = 0.40 + m.y * 0.03; vec2 c = vec2((uv.x - 0.5 - m.x * 0.06) * asp, uv.y);
+            vec3 col = mix(vec3(0.20,0.03,0.22), vec3(0.02,0.01,0.06), ss(hz, 1.0, uv.y));
+            float R = 0.19; vec2 sp = vec2(c.x, uv.y - (hz + 0.16)); float sd = length(sp);
+            float slice = mix(1.0, step(0.0, sin((sp.y/R)*18.0 + t*1.1)), ss(0.1, -0.6, sp.y/R));
+            vec3 sunC = mix(vec3(1.0,0.16,0.58), vec3(1.0,0.80,0.26), ss(-1.0, 1.0, sp.y/R));
+            col = mix(col, sunC * 0.85, ss(R, R-0.004, sd) * slice * step(hz, uv.y));
+            col += vec3(0.95,0.2,0.62) * exp(-max(sd-R, 0.0)*8.0) * 0.32 * step(hz, uv.y);
+            if(uv.y < hz){
+              float d = hz - uv.y; float z = 0.12 / (d + 0.002);
+              float lx = abs(fract(c.x * z * 1.35) - 0.5); float lz = abs(fract((z + t*1.4)*0.5) - 0.5);
+              float grid = max(ss(clamp(z*0.016, 0.025, 0.45), 0.0, lx), ss(clamp(z*0.03, 0.03, 0.45), 0.0, lz));
+              float fog = exp(-z * 0.06);
+              vec3 gcol = mix(vec3(0.92,0.22,0.86), vec3(0.18,0.84,1.0), 0.5 + 0.5 * sin(z * 0.3 + t * 0.5));
+              col = vec3(0.03,0.0,0.06) + gcol * grid * (0.2 + 0.85 * fog);
+            }
+            col += vec3(1.0,0.32,0.72) * exp(-abs(uv.y - hz) * 85.0) * 0.45;
+            gl_FragColor = vec4(tonemap(col), 1.0);
+          }`,
+        sonMai: COMMON + `
+          void main(){
+            vec2 p = (v_uv - 0.5) * vec2(u_res.x / u_res.y, 1.0); vec2 m = u_mouse - 0.5; float t = u_time * 0.07;
+            vec2 q = vec2(noise2d(p*1.3+vec2(0.0,t)), noise2d(p*1.3+vec2(5.2,-t)));
+            vec2 r = vec2(fbm(p*1.7+q*2.2+t*0.5), fbm(p*1.7+q*2.2-t*0.4+vec2(7.1,2.3)));
+            float f = fbm(p*1.4 + r*1.9);
+            vec3 col = mix(vec3(0.018,0.006,0.007), vec3(0.28,0.03,0.024), ss(0.28, 0.78, f));
+            col = mix(col, vec3(0.52,0.09,0.04), ss(0.64, 0.92, f) * 0.45);
+            for(int k=0;k<3;k++){
+              float fk = float(k), sc = 6.5 + fk * 5.0;
+              vec2 gp = p*sc + vec2(t*(0.8+fk*0.4), -t*(2.0+fk*0.8))*1.4 + m*(fk+1.0)*0.8;
+              vec2 gi = floor(gp), gf = fract(gp) - 0.5;
+              float h = hash21(gi + fk*13.0);
+              if(h > 0.82){
+                float d = max(abs(gf.x)+abs(gf.y)*0.55, abs(gf.y)*1.3);
+                float fl = ss(0.14, 0.11, d);
+                float glt = pow(0.5 + 0.5 * sin(u_time*1.3 + h*50.0 + m.x*6.0), 8.0);
+                col += vec3(0.96,0.72,0.26) * fl * (0.28 + 1.4*glt) * (1.0 - fk*0.22);
+              }
+            }
+            gl_FragColor = vec4(tonemap(col), 1.0);
+          }`,
+      }
+
+      const buf = gl.createBuffer()
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf)
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW)
+
+      function compile(type, src) {
+        const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s)
+        return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null
+      }
+      let prog = null, locs = {}
+      function setShader(id) {
+        const vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, SHADERS[id] || SHADERS.aurora)
+        if (!vs || !fs) return
+        const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p)
+        gl.deleteShader(vs); gl.deleteShader(fs)
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return
+        if (prog) gl.deleteProgram(prog)
+        prog = p
+        gl.useProgram(prog)
+        const pos = gl.getAttribLocation(prog, 'a_pos')
+        gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0)
+        locs = { res: gl.getUniformLocation(prog, 'u_res'), time: gl.getUniformLocation(prog, 'u_time'), mouse: gl.getUniformLocation(prog, 'u_mouse') }
+        document.documentElement.dataset.shader = id
+        document.querySelectorAll('[data-set-shader]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-set-shader') === id))
+      }
+      setShader('aurora')
+
+      document.querySelectorAll('[data-set-shader]').forEach((btn) => {
+        btn.addEventListener('click', () => setShader(btn.getAttribute('data-set-shader')))
+      })
+
+      function resize() {
+        const sc = Math.min(window.devicePixelRatio || 1, 1.25) * 0.72
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * sc))
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * sc))
+        gl.viewport(0, 0, canvas.width, canvas.height)
+      }
+      resize()
+      window.addEventListener('resize', resize, { passive: true })
+
+      let tx = 0.5, ty = 0.5, mx = 0.5, my = 0.5
+      window.addEventListener('pointermove', (e) => {
+        tx = e.clientX / Math.max(1, window.innerWidth)
+        ty = 1.0 - e.clientY / Math.max(1, window.innerHeight)
+      }, { passive: true })
+
+      const start = performance.now()
+      let last = 0
+      function loop(now) {
+        if (!document.hidden && prog && now - last >= 32) {
+          last = now
+          mx += (tx - mx) * 0.07; my += (ty - my) * 0.07
+          gl.uniform2f(locs.res, canvas.width, canvas.height)
+          gl.uniform1f(locs.time, ((now - start) * 0.001) % 14400)
+          gl.uniform2f(locs.mouse, mx, my)
+          gl.drawArrays(gl.TRIANGLES, 0, 6)
+        }
+        requestAnimationFrame(loop)
+      }
+      requestAnimationFrame(loop)
+    })()
+  </script>
+</body>
+</html>
